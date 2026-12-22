@@ -41,7 +41,7 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-handwriting: var(--font-caveat);
-  --font-serif-display: var(--font-instrument-serif), Georgia, serif;
+  --font-serif-display: var(--font-serif-display), Georgia, serif;
 }
 
 @layer base {

@@ -12,28 +12,28 @@ export function Hero() {
     <section
       id="about"
       aria-labelledby="hero-heading"
-      className="relative z-10 mx-auto -mt-12 w-full max-w-3xl scroll-mt-20 px-6 sm:-mt-14"
+      className="relative z-10 mx-auto -mt-10 w-full max-w-3xl scroll-mt-20 px-5 sm:-mt-14 sm:px-6"
     >
       {/* Top Identity Row */}
-      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-        <div className="flex items-end gap-4 sm:gap-5">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-5">
+        <div className="flex items-center gap-4">
           <div
             aria-label="Kona Tejesh Naidu monogram"
-            className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md border border-black/10 bg-neutral-100 font-mono text-lg font-semibold tracking-tight text-neutral-900 shadow-xs dark:border-white/15 dark:bg-neutral-900 dark:text-neutral-100 sm:h-24 sm:w-24 sm:text-xl"
+            className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-md border border-black/10 bg-neutral-100 font-mono text-lg font-semibold tracking-tight text-neutral-900 shadow-xs dark:border-white/15 dark:bg-neutral-900 dark:text-neutral-100 sm:h-24 sm:w-24 sm:text-xl"
           >
             KT
           </div>
 
-          <div className="space-y-1 pb-0.5">
-            <div className="flex flex-wrap items-baseline gap-x-2">
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-nowrap items-center gap-2.5">
               <MaskText
                 as="h1"
                 immediate
-                className="text-2xl font-semibold tracking-[-0.025em] text-neutral-900 dark:text-neutral-100 sm:text-3xl"
+                className="whitespace-nowrap text-[20px] font-medium leading-none tracking-[-0.025em] text-neutral-900 dark:text-neutral-100 sm:text-3xl"
               >
                 <span id="hero-heading">Kona Tejesh Naidu</span>
               </MaskText>
-              <span className="text-sm font-normal text-neutral-500">
+              <span className="shrink-0 whitespace-nowrap text-xs leading-none text-neutral-500 dark:text-neutral-400 sm:text-sm">
                 he/him
               </span>
             </div>
@@ -57,10 +57,7 @@ export function Hero() {
 
         <div className="flex flex-row items-center justify-between gap-3 sm:flex-col sm:items-end sm:gap-1.5 sm:pb-1">
           <span className="inline-flex items-center gap-2 text-xs font-medium text-neutral-700 dark:text-neutral-300">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75 motion-reduce:hidden" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-            </span>
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
             <span>Open to work</span>
           </span>
           <HeroClock />

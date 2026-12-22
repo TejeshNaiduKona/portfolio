@@ -47,7 +47,7 @@ export function Capabilities() {
     <section
       id="stack"
       aria-labelledby="stack-heading"
-      className="mx-auto mt-16 w-full max-w-3xl scroll-mt-20 px-6"
+      className="mx-auto mt-16 w-full max-w-3xl scroll-mt-20 px-5 sm:px-6"
     >
       <h2
         id="stack-heading"

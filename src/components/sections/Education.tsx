@@ -33,7 +33,7 @@ export function Education() {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="mx-auto mt-16 w-full max-w-3xl scroll-mt-20 px-6"
+      className="mx-auto mt-16 w-full max-w-3xl scroll-mt-20 px-5 sm:px-6"
     >
       <h2
         id="education-heading"

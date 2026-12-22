@@ -15,7 +15,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="mx-auto mt-16 w-full max-w-3xl scroll-mt-20 px-6 pb-12 pt-8"
+      className="mx-auto mt-16 w-full max-w-3xl scroll-mt-20 px-5 pb-12 pt-8 sm:px-6"
     >
       <div className="flex flex-col justify-between gap-6 border-t border-black/10 pt-8 dark:border-white/10 sm:flex-row sm:items-center">
         <div className="space-y-1">

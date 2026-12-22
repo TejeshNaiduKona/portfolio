@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -66,6 +67,8 @@ export function Navbar() {
   const { resolvedTheme, toggleThemeWithWipe } = useThemeWipe();
   const mounted = useIsMounted();
 
+  const themeButtonRef = useRef<HTMLButtonElement>(null);
+
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -87,12 +90,36 @@ export function Navbar() {
       } else if (event.key === "Escape") {
         setPaletteOpen(false);
         setMobileMenuOpen(false);
+      } else if (
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        !event.repeat &&
+        event.key.toLowerCase() === "d"
+      ) {
+        const target = event.target as HTMLElement | null;
+        if (
+          target?.isContentEditable ||
+          target?.closest("input, textarea, select, [contenteditable='true'], [contenteditable='']")
+        ) {
+          return;
+        }
+        event.preventDefault();
+        const rect = themeButtonRef.current?.getBoundingClientRect();
+        if (rect && rect.width > 0 && rect.height > 0) {
+          toggleThemeWithWipe({
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2,
+          });
+        } else {
+          toggleThemeWithWipe();
+        }
       }
     };
 
     window.addEventListener("keydown", handleGlobalKeyDown);
     return () => window.removeEventListener("keydown", handleGlobalKeyDown);
-  }, []);
+  }, [toggleThemeWithWipe]);
 
   const navigateToSection = useCallback(
     (hash: string) => {
@@ -241,10 +268,10 @@ export function Navbar() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/60 backdrop-blur-md dark:border-white/10 dark:bg-[#0A0A0A]/60">
-        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-5 sm:px-6">
           <BrandWordmark />
 
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-1 sm:gap-3">
             <nav
               aria-label="Primary"
               className="hidden items-center gap-5 sm:flex"
@@ -275,38 +302,51 @@ export function Navbar() {
                 setActiveIndex(0);
               }}
               aria-label="Open command palette"
-              className="inline-flex items-center gap-2 rounded-md border border-black/10 bg-white/70 px-2.5 py-1 text-xs text-neutral-600 transition-colors hover:border-black/20 hover:text-neutral-900 dark:border-white/10 dark:bg-neutral-900/70 dark:text-neutral-400 dark:hover:border-white/20 dark:hover:text-neutral-100"
+              className="hidden items-center gap-2 rounded-md border border-black/10 bg-white/70 px-2.5 py-1 text-xs text-neutral-600 transition-colors hover:border-black/20 hover:text-neutral-900 dark:border-white/10 dark:bg-neutral-900/70 dark:text-neutral-400 dark:hover:border-white/20 dark:hover:text-neutral-100 sm:inline-flex"
             >
               <Search className="size-3.5" aria-hidden="true" />
-              <span className="hidden xs:inline sm:inline">Search</span>
-              <kbd className="hidden rounded border border-black/10 bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 dark:border-white/10 dark:bg-neutral-800 dark:text-neutral-400 sm:inline-block">
+              <span>Search</span>
+              <kbd className="rounded border border-black/10 bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 dark:border-white/10 dark:bg-neutral-800 dark:text-neutral-400">
                 {isMac ? "⌘ K" : "Ctrl K"}
               </kbd>
             </button>
 
             <button
+              ref={themeButtonRef}
               type="button"
-              onClick={toggleThemeWithWipe}
+              onClick={(e) => toggleThemeWithWipe(e)}
+              title={
+                mounted
+                  ? resolvedTheme === "dark"
+                    ? "Switch to light theme (D)"
+                    : "Switch to dark theme (D)"
+                  : "Switch theme (D)"
+              }
               aria-label="Toggle color theme"
-              className="inline-flex size-8 items-center justify-center rounded-md border border-black/10 bg-white/70 text-neutral-600 transition-colors hover:border-black/20 hover:text-neutral-900 dark:border-white/10 dark:bg-neutral-900/70 dark:text-neutral-400 dark:hover:border-white/20 dark:hover:text-neutral-100"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-neutral-700 transition-colors hover:bg-black/[0.09] hover:text-neutral-900 dark:bg-white/[0.08] dark:text-neutral-300 dark:hover:bg-white/[0.14] dark:hover:text-neutral-100"
             >
               {mounted ? (
                 resolvedTheme === "dark" ? (
-                  <Sun className="size-3.5" aria-hidden="true" />
+                  <Sun className="size-4" aria-hidden="true" />
                 ) : (
-                  <Moon className="size-3.5" aria-hidden="true" />
+                  <Moon className="size-4" aria-hidden="true" />
                 )
               ) : (
-                <span className="size-3.5" aria-hidden="true" />
+                <span className="size-4" aria-hidden="true" />
               )}
             </button>
+
+            <span
+              aria-hidden="true"
+              className="mx-1 h-5 w-px bg-black/10 dark:bg-white/15 sm:hidden"
+            />
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="inline-flex size-8 items-center justify-center rounded-md border border-black/10 bg-white/70 text-neutral-600 transition-colors hover:text-neutral-900 dark:border-white/10 dark:bg-neutral-900/70 dark:text-neutral-400 dark:hover:text-neutral-100 sm:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/[0.05] hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-white/[0.08] dark:hover:text-neutral-100 sm:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="size-4" aria-hidden="true" />
@@ -325,7 +365,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18, ease: EASE_SWISS }}
-              className="border-t border-black/5 bg-white/95 px-6 py-3 backdrop-blur-md dark:border-white/10 dark:bg-[#0A0A0A]/95 sm:hidden"
+              className="border-t border-black/5 bg-white/95 px-5 py-3 backdrop-blur-md dark:border-white/10 dark:bg-[#0A0A0A]/95 sm:hidden"
             >
               <ul className="mx-auto flex max-w-3xl flex-col gap-1">
                 {NAV_LINKS.map((item) => (
@@ -346,6 +386,21 @@ export function Navbar() {
                     </Link>
                   </li>
                 ))}
+                <li className="mt-1 border-t border-black/5 pt-2 dark:border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setPaletteOpen(true);
+                      setQuery("");
+                      setActiveIndex(0);
+                    }}
+                    className="flex w-full items-center gap-2 rounded-md py-2 text-left text-sm text-neutral-700 transition-colors hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-neutral-100"
+                  >
+                    <Search className="size-4 text-neutral-500" aria-hidden="true" />
+                    <span>Search / Command Palette</span>
+                  </button>
+                </li>
               </ul>
             </motion.nav>
           )}

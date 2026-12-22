@@ -21,6 +21,6 @@ Include `@custom-variant dark (&:where(.dark, .dark *));` right below `@import "
 - Light mode uses frosted sky/cobalt tones on white; dark mode shifts to deep obsidian/midnight indigo.
 
 ## Typography
-- Pair `Inter` (`--font-inter` mapped to `--font-sans`, weights `400`, `500`, `600`) for headings/body with `Geist_Mono` (`--font-geist-mono`) for the `Ctrl K` keycap badge, live counter/clock, and tech tags, `Instrument_Serif` (`--font-instrument-serif`) for the italic brand wordmark, and `Caveat` (`--font-caveat`) for the scroll-rail label.
+- Pair `Inter` (`--font-inter` mapped to `--font-sans`, weights `400`, `500`, `600`) for headings/body with `Geist_Mono` (`--font-geist-mono`) for the `Ctrl K` keycap badge, live counter/clock, and tech tags, `Newsreader` (`--font-serif-display`, italic `400`/`500`) for the brand wordmark, and `Caveat` (`--font-caveat`) for the scroll-rail label.
 - Keep heading and body weights restrained (`400`, `500`, `600`) rather than heavy `700`/`font-bold`.
 - Apply `tabular-nums` strictly to any live-updating numbers so text never jitters.

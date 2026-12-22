@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import {
   Caveat,
   Geist_Mono,
-  Instrument_Serif,
   Inter,
+  Newsreader,
 } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -27,10 +27,10 @@ const caveat = Caveat({
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+const newsreader = Newsreader({
+  weight: ["400", "500"],
+  style: ["italic"],
+  variable: "--font-serif-display",
   subsets: ["latin"],
 });
 
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${geistMono.variable} ${caveat.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} ${caveat.variable} ${newsreader.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-neutral-900 font-sans dark:bg-[#0A0A0A] dark:text-neutral-100">
         <ThemeProvider>
