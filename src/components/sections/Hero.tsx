@@ -9,10 +9,9 @@ import { HeroActions } from "@/components/ui/HeroActions";
  */
 export function Hero() {
   return (
-    <section
-      id="about"
+    <div
       aria-labelledby="hero-heading"
-      className="relative z-10 mx-auto -mt-10 w-full max-w-3xl scroll-mt-20 px-5 sm:-mt-14 sm:px-6"
+      className="relative z-10 mx-auto -mt-10 w-full max-w-3xl px-5 sm:-mt-14 sm:px-6"
     >
       {/* Top Identity Row */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-5">
@@ -90,6 +89,6 @@ export function Hero() {
       <RevealBlock immediate delay={0.14} className="mt-7">
         <HeroActions />
       </RevealBlock>
-    </section>
+    </div>
   );
 }

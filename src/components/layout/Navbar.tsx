@@ -35,8 +35,8 @@ import { useThemeWipe } from "@/hooks/useThemeWipe";
 const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
-  { label: "Stack", href: "#stack" },
-  { label: "Education", href: "#education" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 const emptySubscribe = () => () => {};
@@ -144,7 +144,15 @@ export function Navbar() {
       group: "Sections",
       label: item.label,
       hint: item.href,
-      onSelect: () => navigateToSection(item.href),
+      onSelect: () => {
+        if (item.href.startsWith("#")) {
+          navigateToSection(item.href);
+        } else {
+          setPaletteOpen(false);
+          setMobileMenuOpen(false);
+          router.push(item.href);
+        }
+      },
     }));
 
     const projectItems: CommandItem[] = PROJECTS.map((project) => ({
@@ -274,23 +282,27 @@ export function Navbar() {
           <div className="flex items-center gap-1 sm:gap-3">
             <nav
               aria-label="Primary"
-              className="hidden items-center gap-5 sm:flex"
+              className="hidden items-center gap-4 sm:flex sm:gap-5"
             >
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={`/${item.href}`}
-                  onClick={(event) => {
-                    if (pathname === "/") {
-                      event.preventDefault();
-                      navigateToSection(item.href);
-                    }
-                  }}
-                  className="rounded-sm text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 dark:focus-visible:outline-neutral-100"
-                >
-                  <LetterSwap text={item.label} />
-                </Link>
-              ))}
+              {NAV_LINKS.map((item) => {
+                const isHash = item.href.startsWith("#");
+                const href = isHash ? `/${item.href}` : item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={href}
+                    onClick={(event) => {
+                      if (isHash && pathname === "/") {
+                        event.preventDefault();
+                        navigateToSection(item.href);
+                      }
+                    }}
+                    className="rounded-sm text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 dark:focus-visible:outline-neutral-100"
+                  >
+                    <LetterSwap text={item.label} />
+                  </Link>
+                );
+              })}
             </nav>
 
             <button
@@ -368,24 +380,28 @@ export function Navbar() {
               className="border-t border-black/5 bg-white/95 px-5 py-3 backdrop-blur-md dark:border-white/10 dark:bg-[#0A0A0A]/95 sm:hidden"
             >
               <ul className="mx-auto flex max-w-3xl flex-col gap-1">
-                {NAV_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={`/${item.href}`}
-                      onClick={(event) => {
-                        if (pathname === "/") {
-                          event.preventDefault();
-                          navigateToSection(item.href);
-                        } else {
-                          setMobileMenuOpen(false);
-                        }
-                      }}
-                      className="block rounded-md py-2 text-sm text-neutral-700 transition-colors hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:text-neutral-300 dark:hover:text-neutral-100 dark:focus-visible:outline-neutral-100"
-                    >
-                      <LetterSwap text={item.label} />
-                    </Link>
-                  </li>
-                ))}
+                {NAV_LINKS.map((item) => {
+                  const isHash = item.href.startsWith("#");
+                  const href = isHash ? `/${item.href}` : item.href;
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={href}
+                        onClick={(event) => {
+                          if (isHash && pathname === "/") {
+                            event.preventDefault();
+                            navigateToSection(item.href);
+                          } else {
+                            setMobileMenuOpen(false);
+                          }
+                        }}
+                        className="block rounded-md py-2 text-sm text-neutral-700 transition-colors hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:text-neutral-300 dark:hover:text-neutral-100 dark:focus-visible:outline-neutral-100"
+                      >
+                        <LetterSwap text={item.label} />
+                      </Link>
+                    </li>
+                  );
+                })}
                 <li className="mt-1 border-t border-black/5 pt-2 dark:border-white/10">
                   <button
                     type="button"

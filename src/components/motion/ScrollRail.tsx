@@ -13,14 +13,14 @@ import {
 import { useLenis } from "lenis/react";
 import { EASE_SWISS } from "@/lib/motion";
 
-const SECTIONS = [
+const DEFAULT_SECTIONS = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
-  { id: "stack", label: "Stack" },
-  { id: "education", label: "Education" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
 ] as const;
 
-type SectionId = (typeof SECTIONS)[number]["id"];
+type SectionId = (typeof DEFAULT_SECTIONS)[number]["id"];
 
 interface SectionMetric {
   id: SectionId;
@@ -64,11 +64,11 @@ export function ScrollRail() {
   const [measurements, setMeasurements] = useState<RailMeasurements>(() => ({
     docHeight: 1000,
     winHeight: 800,
-    sections: SECTIONS.map((section, idx) => ({
+    sections: DEFAULT_SECTIONS.map((section, idx) => ({
       id: section.id,
       label: section.label,
       offsetTop: 0,
-      triggerProgress: idx / Math.max(1, SECTIONS.length - 1),
+      triggerProgress: idx / Math.max(1, DEFAULT_SECTIONS.length - 1),
     })),
   }));
   const [activeId, setActiveId] = useState<SectionId>("about");
@@ -79,7 +79,8 @@ export function ScrollRail() {
       const winHeight = window.innerHeight;
       const denominator = Math.max(1, docHeight - 220);
 
-      const nextSections: SectionMetric[] = SECTIONS.map((section, idx) => {
+      const nextSections: SectionMetric[] = DEFAULT_SECTIONS.map(
+        (section, idx) => {
         const element = document.getElementById(section.id);
         const offsetTop = element ? element.offsetTop : 0;
         const triggerProgress =

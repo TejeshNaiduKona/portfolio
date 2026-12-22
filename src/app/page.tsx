@@ -9,7 +9,8 @@ import {
   GitHubStatsSkeleton,
 } from "@/components/sections/GitHubStats";
 import { TechStack } from "@/components/sections/TechStack";
-import { Education } from "@/components/sections/Education";
+import { ExperienceEducation } from "@/components/sections/ExperienceEducation";
+import { ContactSection } from "@/components/sections/ContactSection";
 import { ScrollRail } from "@/components/motion/ScrollRail";
 
 export default function Home() {
@@ -18,14 +19,21 @@ export default function Home() {
       <Navbar />
       <ScrollRail />
       <main className="flex-1">
-        <HeroBanner />
-        <Hero />
-        <ProjectsSection />
-        <Suspense fallback={<GitHubStatsSkeleton />}>
-          <GitHubStats />
-        </Suspense>
-        <TechStack />
-        <Education />
+        <section id="about" className="scroll-mt-20">
+          <HeroBanner />
+          <Hero />
+          <TechStack />
+        </section>
+
+        <section id="projects" className="scroll-mt-20">
+          <ProjectsSection />
+          <Suspense fallback={<GitHubStatsSkeleton />}>
+            <GitHubStats />
+          </Suspense>
+        </section>
+
+        <ExperienceEducation />
+        <ContactSection />
       </main>
       <Footer />
     </div>

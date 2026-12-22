@@ -5,13 +5,13 @@ import { ContributionGrid } from "@/components/ui/ContributionGrid";
 const GITHUB_PROFILE_URL = "https://github.com/TejeshNaiduKona";
 
 /**
- * Minimal Suspense fallback skeleton matching the borderless GitHub Activity section.
+ * Minimal Suspense fallback skeleton matching the borderless GitHub Activity block.
  */
 export function GitHubStatsSkeleton() {
   return (
-    <section
+    <div
       aria-label="Loading GitHub activity"
-      className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-6"
+      className="mx-auto mt-14 w-full max-w-3xl px-5 sm:px-6"
     >
       <div className="flex items-baseline justify-between border-b border-dashed border-neutral-200 pb-3 dark:border-neutral-800">
         <div className="h-7 w-36 animate-pulse rounded bg-neutral-200/80 dark:bg-neutral-800" />
@@ -22,21 +22,20 @@ export function GitHubStatsSkeleton() {
         <div className="h-3.5 w-44 animate-pulse rounded bg-neutral-200/80 dark:bg-neutral-800" />
         <div className="h-3.5 w-28 animate-pulse rounded bg-neutral-200/80 dark:bg-neutral-800" />
       </div>
-    </section>
+    </div>
   );
 }
 
 /**
- * Borderless full-width GitHub Activity section aligned inside max-w-3xl.
+ * Borderless full-width GitHub Activity block rendered inside #projects.
  */
 export async function GitHubStats() {
   const stats = await getGitHubStats();
 
   return (
-    <section
-      id="open-source"
+    <div
       aria-labelledby="open-source-heading"
-      className="mx-auto w-full max-w-3xl scroll-mt-20 px-5 py-12 sm:px-6"
+      className="mx-auto mt-14 w-full max-w-3xl px-5 sm:px-6"
     >
       <div className="flex items-baseline justify-between border-b border-dashed border-neutral-200 pb-3 dark:border-neutral-800">
         <h2
@@ -70,6 +69,6 @@ export async function GitHubStats() {
           </p>
         )}
       </div>
-    </section>
+    </div>
   );
 }
