@@ -5,11 +5,13 @@ import { Hero } from "@/components/sections/Hero";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Education } from "@/components/sections/Education";
+import { ScrollRail } from "@/components/motion/ScrollRail";
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-neutral-900 dark:bg-[#0A0A0A] dark:text-neutral-100">
       <Navbar />
+      <ScrollRail />
       <main className="flex-1">
         <HeroBanner />
         <Hero />

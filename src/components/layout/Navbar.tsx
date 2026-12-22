@@ -28,6 +28,7 @@ import {
 import { PROJECTS } from "@/data/projects";
 import { EASE_SWISS } from "@/lib/motion";
 import { LetterSwap } from "@/components/motion/LetterSwap";
+import { BrandWordmark } from "@/components/motion/BrandWordmark";
 import { useThemeWipe } from "@/hooks/useThemeWipe";
 
 const NAV_LINKS = [
@@ -211,42 +212,7 @@ export function Navbar() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/60 backdrop-blur-md dark:border-white/10 dark:bg-[#0A0A0A]/60">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-6">
-          <Link
-            href="/"
-            onClick={(event) => {
-              if (pathname === "/" && lenis) {
-                event.preventDefault();
-                lenis.scrollTo(0);
-              }
-            }}
-            className="inline-flex items-center gap-2 text-sm font-medium tracking-tight text-neutral-900 transition-opacity hover:opacity-75 dark:text-neutral-100"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0 text-neutral-900 dark:text-neutral-100"
-            >
-              <rect
-                x="1"
-                y="1"
-                width="14"
-                height="14"
-                rx="3.5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-              />
-              <path
-                d="M5 5.5H11M8 5.5V11"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span>tejesh</span>
-          </Link>
+          <BrandWordmark />
 
           <div className="flex items-center gap-2 sm:gap-4">
             <nav

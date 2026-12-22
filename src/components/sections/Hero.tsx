@@ -28,7 +28,7 @@ export function Hero() {
               <MaskText
                 as="h1"
                 immediate
-                className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-3xl"
+                className="text-2xl font-semibold tracking-[-0.025em] text-neutral-900 dark:text-neutral-100 sm:text-3xl"
               >
                 <span id="hero-heading">Kona Tejesh Naidu</span>
               </MaskText>
@@ -38,7 +38,13 @@ export function Hero() {
             </div>
 
             <p className="text-sm text-neutral-600 dark:text-neutral-400 sm:text-base">
-              AI &amp; Software Engineer
+              <span className="text-neutral-900 underline decoration-emerald-500/70 decoration-dashed underline-offset-4 dark:text-neutral-100">
+                AI
+              </span>{" "}
+              &amp;{" "}
+              <span className="text-neutral-900 underline decoration-sky-500/70 decoration-dashed underline-offset-4 dark:text-neutral-100">
+                Software Engineer
+              </span>
             </p>
 
             <p className="inline-flex items-center gap-1.5 text-xs text-neutral-500">
@@ -62,18 +68,21 @@ export function Hero() {
 
       {/* Bio Copy */}
       <RevealBlock immediate delay={0.08} className="mt-8 space-y-2">
-        <p className="text-base font-medium text-neutral-900 dark:text-neutral-100">
+        <p className="text-[15px] font-normal leading-[1.7] text-neutral-600 dark:text-neutral-400">
           Hey, I&apos;m Tejesh.
         </p>
-        <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
-          I engineer AI systems and cross-platform software from first
-          principles.
+        <p className="text-[15px] font-normal leading-[1.7] text-neutral-600 dark:text-neutral-400">
+          I engineer AI systems and cross-platform software from{" "}
+          <span className="text-neutral-950 underline decoration-amber-500/70 decoration-dashed underline-offset-4 dark:text-neutral-100">
+            first principles
+          </span>
+          .
         </p>
-        <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
+        <p className="text-[15px] font-normal leading-[1.7] text-neutral-600 dark:text-neutral-400">
           I care about clean architecture, fast execution, and how interfaces
           feel to use.
         </p>
-        <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
+        <p className="text-[15px] font-normal leading-[1.7] text-neutral-600 dark:text-neutral-400">
           My work spans on-device LLMs, computer vision pipelines, and
           full-stack apps.
         </p>
