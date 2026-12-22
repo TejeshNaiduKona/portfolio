@@ -22,25 +22,12 @@ export interface ContributionWeek {
 
 export interface GitHubStatsData {
   totalContributions: number;
-  currentStreak: number;
-  longestStreak: number;
-  bestDay: {
-    count: number;
-    label: string;
-  };
-  mostActiveWeekday: string;
-  publicRepos: number;
-  memberSinceYear: number;
   weeks: readonly ContributionWeek[];
 }
 
 interface GraphQLResponse {
   data?: {
     user?: {
-      createdAt: string;
-      repositories: {
-        totalCount: number;
-      };
       contributionsCollection: {
         contributionCalendar: {
           totalContributions: number;
@@ -69,38 +56,9 @@ const LEVEL_MAP: Record<GraphQLContributionLevel, ContributionNumericLevel> = {
   FOURTH_QUARTILE: 4,
 };
 
-const WEEKDAY_PLURALS = [
-  "Sundays",
-  "Mondays",
-  "Tuesdays",
-  "Wednesdays",
-  "Thursdays",
-  "Fridays",
-  "Saturdays",
-] as const;
-
-const SHORT_MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-] as const;
-
 const GITHUB_GRAPHQL_QUERY = `
   query ($login: String!) {
     user(login: $login) {
-      createdAt
-      repositories(privacy: PUBLIC, ownerAffiliations: OWNER) {
-        totalCount
-      }
       contributionsCollection {
         contributionCalendar {
           totalContributions
@@ -118,17 +76,8 @@ const GITHUB_GRAPHQL_QUERY = `
   }
 `;
 
-function formatShortDayLabel(dateIso: string, count: number): string {
-  if (count === 0) return "0";
-  const parsed = new Date(`${dateIso}T00:00:00Z`);
-  if (Number.isNaN(parsed.getTime())) return String(count);
-  const day = parsed.getUTCDate();
-  const month = SHORT_MONTHS[parsed.getUTCMonth()] ?? "";
-  return `${count} on ${day} ${month}`;
-}
-
 /**
- * Fetches live GitHub GraphQL contribution stats strictly server-side
+ * Fetches GitHub GraphQL contribution calendar strictly server-side
  * using `GITHUB_TOKEN`. Returns `null` on missing token or API failure.
  */
 export async function getGitHubStats(): Promise<GitHubStatsData | null> {
@@ -175,72 +124,8 @@ export async function getGitHubStats(): Promise<GitHubStatsData | null> {
       })),
     }));
 
-    const flatDays = weeks
-      .flatMap((week) => week.days)
-      .sort((a, b) => a.date.localeCompare(b.date));
-
-    // Current streak: allow today (latest day) to be unfinished (count === 0)
-    // without resetting an active streak ending yesterday.
-    let currentStreak = 0;
-    if (flatDays.length > 0) {
-      let idx = flatDays.length - 1;
-      if (flatDays[idx].count === 0) {
-        idx -= 1;
-      }
-      while (idx >= 0 && flatDays[idx].count > 0) {
-        currentStreak += 1;
-        idx -= 1;
-      }
-    }
-
-    // Longest streak & best day & weekday aggregation
-    let longestStreak = 0;
-    let runningStreak = 0;
-    let bestDayRecord: ContributionDay = {
-      count: 0,
-      level: 0,
-      date: "",
-      weekday: 0,
-    };
-    const weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
-
-    for (const day of flatDays) {
-      if (day.count > 0) {
-        runningStreak += 1;
-        if (runningStreak > longestStreak) {
-          longestStreak = runningStreak;
-        }
-      } else {
-        runningStreak = 0;
-      }
-
-      if (day.count > bestDayRecord.count) {
-        bestDayRecord = day;
-      }
-
-      if (day.weekday >= 0 && day.weekday <= 6) {
-        weekdayTotals[day.weekday] += day.count;
-      }
-    }
-
-    let bestWeekdayIndex = 0;
-    for (let i = 1; i < weekdayTotals.length; i += 1) {
-      if (weekdayTotals[i] > weekdayTotals[bestWeekdayIndex]) {
-        bestWeekdayIndex = i;
-      }
-    }
-
     return {
       totalContributions: calendar.totalContributions,
-      currentStreak,
-      longestStreak,
-      bestDay: {
-        count: bestDayRecord.count,
-        label: formatShortDayLabel(bestDayRecord.date, bestDayRecord.count),
-      },
-      mostActiveWeekday: WEEKDAY_PLURALS[bestWeekdayIndex] ?? "Mondays",
-      publicRepos: user.repositories.totalCount,
-      memberSinceYear: new Date(user.createdAt).getUTCFullYear(),
       weeks,
     };
   } catch {

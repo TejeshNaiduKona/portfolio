@@ -8,7 +8,7 @@ import {
   GitHubStats,
   GitHubStatsSkeleton,
 } from "@/components/sections/GitHubStats";
-import { Capabilities } from "@/components/sections/Capabilities";
+import { TechStack } from "@/components/sections/TechStack";
 import { Education } from "@/components/sections/Education";
 import { ScrollRail } from "@/components/motion/ScrollRail";
 
@@ -24,7 +24,7 @@ export default function Home() {
         <Suspense fallback={<GitHubStatsSkeleton />}>
           <GitHubStats />
         </Suspense>
-        <Capabilities />
+        <TechStack />
         <Education />
       </main>
       <Footer />

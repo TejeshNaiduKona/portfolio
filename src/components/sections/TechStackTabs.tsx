@@ -1,0 +1,128 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import type { StackCategory, TechItem } from "@/data/stack";
+import { EASE_SWISS } from "@/lib/motion";
+import { TechIcon } from "@/components/ui/TechIcon";
+
+interface TechStackTabsProps {
+  categories: readonly StackCategory[];
+  items: readonly TechItem[];
+}
+
+/**
+ * Interactive category filter tabs and staggered blur-fade chip grid.
+ */
+export function TechStackTabs({ categories, items }: TechStackTabsProps) {
+  const [activeCategory, setActiveCategory] = useState<StackCategory>("All");
+  const shouldReduceMotion = useReducedMotion();
+
+  const filteredItems = useMemo(() => {
+    if (activeCategory === "All") return items;
+    return items.filter((item) => item.category === activeCategory);
+  }, [activeCategory, items]);
+
+  return (
+    <div>
+      <div
+        role="tablist"
+        aria-label="Filter tech stack by category"
+        className="relative isolate mt-5 mb-6 flex flex-wrap items-center gap-1.5"
+      >
+        {categories.map((category) => {
+          const isActive = category === activeCategory;
+          return (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveCategory(category)}
+              className={`relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
+                isActive
+                  ? "text-neutral-950 dark:text-neutral-50"
+                  : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="stack-active-tab"
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 420, damping: 32 }
+                  }
+                  className="pointer-events-none absolute inset-0 z-0 rounded-md border border-neutral-200/90 bg-neutral-100 dark:border-neutral-700/80 dark:bg-neutral-800"
+                />
+              )}
+              <span className="relative z-10">{category}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={activeCategory}
+          role="tabpanel"
+          aria-label={`${activeCategory} technologies`}
+          className="flex flex-wrap gap-2"
+        >
+          {filteredItems.map((item, index) => (
+            <motion.span
+              key={item.name}
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, filter: "blur(5px)", y: 4 }
+              }
+              animate={
+                shouldReduceMotion
+                  ? { opacity: 1, transition: { duration: 0.12 } }
+                  : {
+                      opacity: 1,
+                      filter: "blur(0px)",
+                      y: 0,
+                      transition: {
+                        duration: 0.24,
+                        delay: Math.min(index * 0.016, 0.18),
+                        ease: EASE_SWISS,
+                      },
+                    }
+              }
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0, transition: { duration: 0.1 } }
+                  : {
+                      opacity: 0,
+                      filter: "blur(4px)",
+                      y: -2,
+                      transition: {
+                        duration: 0.14,
+                        ease: EASE_SWISS,
+                      },
+                    }
+              }
+              className="group inline-flex items-center gap-2 rounded-lg border border-neutral-200/90 bg-neutral-100/60 px-3 py-1.5 text-xs font-medium text-neutral-600 transition-all duration-200 hover:-translate-y-[1px] hover:border-neutral-300 hover:bg-white hover:text-neutral-950 dark:border-neutral-800/90 dark:bg-neutral-900/60 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:bg-neutral-800/90 dark:hover:text-neutral-50"
+            >
+              <TechIcon
+                iconKey={item.iconKey}
+                className="text-neutral-500 transition-colors duration-200 group-hover:text-neutral-950 dark:text-neutral-500 dark:group-hover:text-neutral-50"
+              />
+              <span
+                className={
+                  item.primary
+                    ? "underline decoration-neutral-300 underline-offset-4 transition-colors duration-200 group-hover:decoration-neutral-900 dark:decoration-neutral-700 dark:group-hover:decoration-neutral-100"
+                    : undefined
+                }
+              >
+                {item.name}
+              </span>
+            </motion.span>
+          ))}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}

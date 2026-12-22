@@ -8,17 +8,12 @@ import type {
 } from "@/lib/github";
 
 interface ContributionGridProps {
+  totalContributions: number;
   weeks: readonly ContributionWeek[];
 }
 
-interface HoveredCellState {
-  day: ContributionDay;
-  left: number;
-  top: number;
-}
-
 const LEVEL_CLASSES: Record<ContributionNumericLevel, string> = {
-  0: "bg-neutral-200/80 dark:bg-neutral-800/70",
+  0: "bg-neutral-200/75 dark:bg-neutral-800/60",
   1: "bg-[#9BE9A8] dark:bg-[#0E4429]",
   2: "bg-[#40C463] dark:bg-[#006D32]",
   3: "bg-[#30A14E] dark:bg-[#26A641]",
@@ -55,7 +50,7 @@ const FULL_MONTH_NAMES = [
   "December",
 ] as const;
 
-function formatTooltipDate(dateIso: string): string {
+function formatHoverDate(dateIso: string): string {
   const parsed = new Date(`${dateIso}T00:00:00Z`);
   if (Number.isNaN(parsed.getTime())) return dateIso;
   const month = FULL_MONTH_NAMES[parsed.getUTCMonth()] ?? "";
@@ -65,13 +60,15 @@ function formatTooltipDate(dateIso: string): string {
 }
 
 /**
- * Interactive GitHub green contribution heatmap with month labels,
- * hover/focus tooltip, and rightmost auto-scroll on narrow viewports.
+ * Full-width interactive GitHub green contribution heatmap with aligned
+ * month labels, rightmost auto-scroll on mobile, and inline hover status.
  */
-export function ContributionGrid({ weeks }: ContributionGridProps) {
+export function ContributionGrid({
+  totalContributions,
+  weeks,
+}: ContributionGridProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const [hovered, setHovered] = useState<HoveredCellState | null>(null);
+  const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -80,8 +77,8 @@ export function ContributionGrid({ weeks }: ContributionGridProps) {
     }
   }, [weeks.length]);
 
-  const monthLabels = useMemo(() => {
-    const labels: Array<{ colIndex: number; label: string }> = [];
+  const monthByCol = useMemo(() => {
+    const map = new Map<number, string>();
     let lastMonth = -1;
     let lastLabelCol = -4;
 
@@ -92,137 +89,112 @@ export function ContributionGrid({ weeks }: ContributionGridProps) {
 
       if (monthIndex !== lastMonth) {
         if (colIndex - lastLabelCol >= 3) {
-          labels.push({
-            colIndex,
-            label: MONTH_NAMES[monthIndex] ?? "",
-          });
+          map.set(colIndex, MONTH_NAMES[monthIndex] ?? "");
           lastLabelCol = colIndex;
         }
         lastMonth = monthIndex;
       }
     });
 
-    return labels;
+    return map;
   }, [weeks]);
 
-  const handleCellActivate = (
-    day: ContributionDay,
-    target: HTMLElement
-  ) => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) return;
-    const wrapperRect = wrapper.getBoundingClientRect();
-    const cellRect = target.getBoundingClientRect();
-
-    const rawLeft = cellRect.left - wrapperRect.left + cellRect.width / 2;
-    const clampedLeft = Math.min(
-      Math.max(rawLeft, 96),
-      Math.max(96, wrapperRect.width - 96)
-    );
-    const top = cellRect.top - wrapperRect.top;
-
-    setHovered({ day, left: clampedLeft, top });
+  const gridStyle = {
+    gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
   };
 
   return (
-    <div ref={wrapperRef} className="relative select-none">
-      {hovered && (
-        <div
-          role="status"
-          style={{
-            left: hovered.left,
-            top: Math.max(0, hovered.top - 8),
-          }}
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-neutral-200 bg-white px-2.5 py-1 font-mono text-[11px] text-neutral-900 shadow-md tabular-nums dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100"
-        >
-          <span className="font-medium">{hovered.day.count}</span>{" "}
-          {hovered.day.count === 1 ? "contribution" : "contributions"} on{" "}
-          {formatTooltipDate(hovered.day.date)}
-        </div>
-      )}
+    <div className="select-none">
+      <div
+        ref={scrollRef}
+        data-lenis-prevent
+        onMouseLeave={() => setHoveredDay(null)}
+        className="overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <div className="w-full min-w-[640px]">
+          {/* Aligned month labels */}
+          <div className="mb-1.5 grid gap-[3px]" style={gridStyle}>
+            {weeks.map((week, colIndex) => (
+              <div key={week.days[0]?.date ?? colIndex} className="h-4">
+                {monthByCol.has(colIndex) && (
+                  <span className="block font-mono text-[10px] leading-none text-neutral-500">
+                    {monthByCol.get(colIndex)}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
 
-      <div className="relative">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-neutral-50/95 to-transparent dark:from-[#111111]/95"
-        />
-
-        <div
-          ref={scrollRef}
-          data-lenis-prevent
-          onMouseLeave={() => setHovered(null)}
-          className="overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          <div className="inline-block min-w-max">
-            {/* Month labels row */}
-            <div className="relative mb-1.5 h-4">
-              {monthLabels.map((item) => (
-                <span
-                  key={`${item.colIndex}-${item.label}`}
-                  style={{ left: item.colIndex * 11 }}
-                  className="absolute top-0 font-mono text-[10px] leading-none text-neutral-500"
-                >
-                  {item.label}
-                </span>
-              ))}
-            </div>
-
-            {/* 7 rows x 52-53 columns */}
-            <div className="flex gap-[3px]">
-              {weeks.map((week, weekIdx) => (
-                <div
-                  key={week.days[0]?.date ?? weekIdx}
-                  className="flex flex-col gap-[3px]"
-                >
-                  {Array.from({ length: 7 }, (_, rowIdx) => {
-                    const day = week.days.find((d) => d.weekday === rowIdx);
-                    if (!day) {
-                      return (
-                        <span
-                          key={rowIdx}
-                          aria-hidden="true"
-                          className="h-[8px] w-[8px] rounded-[2px] opacity-0"
-                        />
-                      );
-                    }
-
+          {/* 52-53 week x 7 day full-width CSS grid */}
+          <div className="grid gap-[3px]" style={gridStyle}>
+            {weeks.map((week, weekIdx) => (
+              <div
+                key={week.days[0]?.date ?? weekIdx}
+                className="flex flex-col gap-[3px]"
+              >
+                {Array.from({ length: 7 }, (_, rowIdx) => {
+                  const day = week.days.find((d) => d.weekday === rowIdx);
+                  if (!day) {
                     return (
-                      <button
-                        key={day.date}
-                        type="button"
-                        aria-label={`${day.count} ${
-                          day.count === 1 ? "contribution" : "contributions"
-                        } on ${formatTooltipDate(day.date)}`}
-                        onMouseEnter={(e) =>
-                          handleCellActivate(day, e.currentTarget)
-                        }
-                        onFocus={(e) =>
-                          handleCellActivate(day, e.currentTarget)
-                        }
-                        onBlur={() => setHovered(null)}
-                        className={`h-[8px] w-[8px] rounded-[2px] transition-shadow hover:ring-1 hover:ring-neutral-900/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-900 dark:hover:ring-white/60 dark:focus-visible:ring-white ${LEVEL_CLASSES[day.level]}`}
+                      <span
+                        key={rowIdx}
+                        aria-hidden="true"
+                        className="aspect-square w-full rounded-[2px] opacity-0"
                       />
                     );
-                  })}
-                </div>
-              ))}
-            </div>
+                  }
+
+                  return (
+                    <button
+                      key={day.date}
+                      type="button"
+                      aria-label={`${day.count} ${
+                        day.count === 1 ? "contribution" : "contributions"
+                      } on ${formatHoverDate(day.date)}`}
+                      onMouseEnter={() => setHoveredDay(day)}
+                      onFocus={() => setHoveredDay(day)}
+                      onBlur={() => setHoveredDay(null)}
+                      className={`aspect-square w-full rounded-[2px] transition-shadow hover:ring-1 hover:ring-neutral-900/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-900 dark:hover:ring-white/60 dark:focus-visible:ring-white ${LEVEL_CLASSES[day.level]}`}
+                    />
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Legend */}
-      <div className="mt-2.5 flex items-center justify-end gap-1.5 font-mono text-[10px] text-neutral-500">
-        <span>Less</span>
-        <span className="flex items-center gap-[3px]" aria-hidden="true">
-          {([0, 1, 2, 3, 4] as const).map((lvl) => (
-            <span
-              key={lvl}
-              className={`h-[8px] w-[8px] rounded-[2px] ${LEVEL_CLASSES[lvl]}`}
-            />
-          ))}
-        </span>
-        <span>More</span>
+      {/* Bottom status + legend */}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-neutral-500 tabular-nums dark:text-neutral-400">
+          {hoveredDay ? (
+            <>
+              <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                {hoveredDay.count}
+              </span>{" "}
+              {hoveredDay.count === 1 ? "contribution" : "contributions"} on{" "}
+              {formatHoverDate(hoveredDay.date)}
+            </>
+          ) : (
+            <>
+              {totalContributions.toLocaleString("en-US")} contributions in the
+              last year
+            </>
+          )}
+        </p>
+
+        <div className="flex items-center gap-1.5 font-mono text-[11px] text-neutral-500">
+          <span>Less</span>
+          <span className="flex items-center gap-[3px]" aria-hidden="true">
+            {([0, 1, 2, 3, 4] as const).map((lvl) => (
+              <span
+                key={lvl}
+                className={`h-[10px] w-[10px] rounded-[2px] ${LEVEL_CLASSES[lvl]}`}
+              />
+            ))}
+          </span>
+          <span>More</span>
+        </div>
       </div>
     </div>
   );
