@@ -154,6 +154,36 @@ export function Navbar() {
         },
       },
       {
+        id: "action-x",
+        group: "Actions",
+        label: "Open X profile",
+        hint: "@ktejeshnaidu",
+        onSelect: () => {
+          setPaletteOpen(false);
+          window.open("https://x.com/ktejeshnaidu", "_blank", "noopener,noreferrer");
+        },
+      },
+      {
+        id: "action-github",
+        group: "Actions",
+        label: "Open GitHub profile",
+        hint: "TejeshNaiduKona",
+        onSelect: () => {
+          setPaletteOpen(false);
+          window.open("https://github.com/TejeshNaiduKona", "_blank", "noopener,noreferrer");
+        },
+      },
+      {
+        id: "action-linkedin",
+        group: "Actions",
+        label: "Open LinkedIn profile",
+        hint: "ktejeshnaidu",
+        onSelect: () => {
+          setPaletteOpen(false);
+          window.open("https://www.linkedin.com/in/ktejeshnaidu", "_blank", "noopener,noreferrer");
+        },
+      },
+      {
         id: "action-theme",
         group: "Actions",
         label:
@@ -423,6 +453,14 @@ export function Navbar() {
                                 ))}
                               {item.id === "action-resume" && (
                                 <FileText
+                                  className="size-3.5 text-neutral-500"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              {(item.id === "action-x" ||
+                                item.id === "action-github" ||
+                                item.id === "action-linkedin") && (
+                                <ArrowUpRight
                                   className="size-3.5 text-neutral-500"
                                   aria-hidden="true"
                                 />

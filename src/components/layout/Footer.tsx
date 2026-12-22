@@ -2,8 +2,9 @@ import { ArrowUpRight } from "lucide-react";
 
 const CONTACT_LINKS = [
   { label: "Email", href: "mailto:ktejeshnaidu@gmail.com" },
-  { label: "GitHub", href: "https://github.com/TejeshNaiduKona" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/ktejeshnaidu" },
+  { label: "X", href: "https://x.com/ktejeshnaidu" },
+  { label: "GitHub", href: "https://github.com/TejeshNaiduKona" },
   { label: "Resume", href: "/resume.pdf" },
 ] as const;
 

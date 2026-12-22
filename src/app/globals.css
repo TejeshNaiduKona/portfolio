@@ -176,3 +176,42 @@
     opacity: 1;
   }
 }
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes hire-beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.hire-beam-border {
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(0, 0, 0, 0.08) 0deg,
+    rgba(0, 0, 0, 0.08) 295deg,
+    rgba(10, 10, 10, 0.72) 335deg,
+    rgba(0, 0, 0, 0.08) 360deg
+  );
+  animation: hire-beam-spin 4.5s linear infinite;
+}
+
+.dark .hire-beam-border {
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(255, 255, 255, 0.12) 0deg,
+    rgba(255, 255, 255, 0.12) 295deg,
+    rgba(255, 255, 255, 0.85) 335deg,
+    rgba(255, 255, 255, 0.12) 360deg
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hire-beam-border {
+    animation: none;
+  }
+}
