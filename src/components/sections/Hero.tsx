@@ -1,7 +1,7 @@
 import { MapPin } from "lucide-react";
 import { MaskText } from "@/components/motion/MaskText";
 import { RevealBlock } from "@/components/motion/RevealBlock";
-import { HeroClock } from "@/components/sections/HeroClock";
+import { IstClock } from "@/components/ui/IstClock";
 import { HeroActions } from "@/components/ui/HeroActions";
 
 /**
@@ -59,7 +59,7 @@ export function Hero() {
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
             <span>Open to work</span>
           </span>
-          <HeroClock />
+          <IstClock variant="seconds" />
         </div>
       </div>
 

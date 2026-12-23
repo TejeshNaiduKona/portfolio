@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -44,8 +44,20 @@ function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
+function hasMeasurementsChanged(
+  prev: RailMeasurements,
+  next: RailMeasurements
+): boolean {
+  if (prev.docHeight !== next.docHeight || prev.winHeight !== next.winHeight) {
+    return true;
+  }
+  return prev.sections.some(
+    (section, idx) => section.offsetTop !== next.sections[idx]?.offsetTop
+  );
+}
+
 /**
- * Right-edge section-synced scroll rail with ResizeObserver tick marks,
+ * Right-edge section-synced scroll rail with guarded ResizeObserver ticks,
  * progressive viewport probe, GPU-composited pill thumb, and Caveat label.
  */
 export function ScrollRail() {
@@ -61,7 +73,7 @@ export function ScrollRail() {
   });
   const thumbY = shouldReduceMotion ? rawY : springY;
 
-  const [measurements, setMeasurements] = useState<RailMeasurements>(() => ({
+  const initialMeasurements: RailMeasurements = {
     docHeight: 1000,
     winHeight: 800,
     sections: DEFAULT_SECTIONS.map((section, idx) => ({
@@ -70,7 +82,11 @@ export function ScrollRail() {
       offsetTop: 0,
       triggerProgress: idx / Math.max(1, DEFAULT_SECTIONS.length - 1),
     })),
-  }));
+  };
+
+  const [measurements, setMeasurements] =
+    useState<RailMeasurements>(initialMeasurements);
+  const measurementsRef = useRef<RailMeasurements>(initialMeasurements);
   const [activeId, setActiveId] = useState<SectionId>("about");
 
   useEffect(() => {
@@ -81,24 +97,30 @@ export function ScrollRail() {
 
       const nextSections: SectionMetric[] = DEFAULT_SECTIONS.map(
         (section, idx) => {
-        const element = document.getElementById(section.id);
-        const offsetTop = element ? element.offsetTop : 0;
-        const triggerProgress =
-          idx === 0 ? 0 : clamp01((offsetTop - 120) / denominator);
+          const element = document.getElementById(section.id);
+          const offsetTop = element ? element.offsetTop : 0;
+          const triggerProgress =
+            idx === 0 ? 0 : clamp01((offsetTop - 120) / denominator);
 
-        return {
-          id: section.id,
-          label: section.label,
-          offsetTop,
-          triggerProgress,
-        };
-      });
+          return {
+            id: section.id,
+            label: section.label,
+            offsetTop,
+            triggerProgress,
+          };
+        }
+      );
 
-      setMeasurements({
+      const next: RailMeasurements = {
         docHeight,
         winHeight,
         sections: nextSections,
-      });
+      };
+
+      if (hasMeasurementsChanged(measurementsRef.current, next)) {
+        measurementsRef.current = next;
+        setMeasurements(next);
+      }
     };
 
     const rafId = window.requestAnimationFrame(measureSections);
@@ -114,7 +136,7 @@ export function ScrollRail() {
   }, []);
 
   useMotionValueEvent(scrollY, "change", (latestY) => {
-    const { docHeight, winHeight, sections } = measurements;
+    const { docHeight, winHeight, sections } = measurementsRef.current;
     const maxScroll = Math.max(1, docHeight - winHeight);
 
     let current: SectionId = sections[0].id;

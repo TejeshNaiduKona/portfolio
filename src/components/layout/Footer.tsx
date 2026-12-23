@@ -1,4 +1,4 @@
-import { FooterClock } from "@/components/layout/FooterClock";
+import { IstClock } from "@/components/ui/IstClock";
 
 /**
  * Minimal footer aligned to max-w-3xl with dashed hairline and live IST clock.
@@ -21,7 +21,7 @@ export function Footer() {
             className="h-2 w-2 shrink-0 rounded-full bg-emerald-500"
           />
           <span>
-            Visakhapatnam, IN &middot; <FooterClock />
+            Visakhapatnam, IN &middot; <IstClock variant="short" />
           </span>
         </p>
       </div>

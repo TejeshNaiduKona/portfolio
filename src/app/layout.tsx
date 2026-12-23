@@ -19,19 +19,22 @@ const inter = Inter({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const caveat = Caveat({
   weight: ["500", "600"],
   variable: "--font-caveat",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const newsreader = Newsreader({
   weight: ["400", "500"],
-  style: ["italic"],
+  style: ["normal", "italic"],
   variable: "--font-serif-display",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {

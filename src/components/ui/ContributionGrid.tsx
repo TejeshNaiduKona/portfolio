@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type {
   ContributionDay,
   ContributionNumericLevel,
@@ -59,16 +59,16 @@ function formatHoverDate(dateIso: string): string {
   return `${month} ${day}, ${year}`;
 }
 
-/**
- * Full-width interactive GitHub green contribution heatmap with aligned
- * month labels, rightmost auto-scroll on mobile, and inline hover status.
- */
-export function ContributionGrid({
-  totalContributions,
+interface HeatmapCellsProps {
+  weeks: readonly ContributionWeek[];
+  onSelectDay: (day: ContributionDay | null) => void;
+}
+
+const HeatmapCells = memo(function HeatmapCells({
   weeks,
-}: ContributionGridProps) {
+  onSelectDay,
+}: HeatmapCellsProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -99,70 +99,88 @@ export function ContributionGrid({
     return map;
   }, [weeks]);
 
-  const gridStyle = {
-    gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
-  };
+  const gridStyle = useMemo(
+    () => ({
+      gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
+    }),
+    [weeks.length]
+  );
+
+  return (
+    <div
+      ref={scrollRef}
+      data-lenis-prevent
+      onMouseLeave={() => onSelectDay(null)}
+      className="overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      <div className="w-full min-w-[640px]">
+        {/* Aligned month labels */}
+        <div className="mb-1.5 grid gap-[3px]" style={gridStyle}>
+          {weeks.map((week, colIndex) => (
+            <div key={week.days[0]?.date ?? colIndex} className="h-4">
+              {monthByCol.has(colIndex) && (
+                <span className="block font-mono text-[10px] leading-none text-neutral-500">
+                  {monthByCol.get(colIndex)}
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* 52-53 week x 7 day full-width CSS grid */}
+        <div className="grid gap-[3px]" style={gridStyle}>
+          {weeks.map((week, weekIdx) => (
+            <div
+              key={week.days[0]?.date ?? weekIdx}
+              className="flex flex-col gap-[3px]"
+            >
+              {Array.from({ length: 7 }, (_, rowIdx) => {
+                const day = week.days.find((d) => d.weekday === rowIdx);
+                if (!day) {
+                  return (
+                    <span
+                      key={rowIdx}
+                      aria-hidden="true"
+                      className="aspect-square w-full rounded-[2px] opacity-0"
+                    />
+                  );
+                }
+
+                return (
+                  <button
+                    key={day.date}
+                    type="button"
+                    aria-label={`${day.count} ${
+                      day.count === 1 ? "contribution" : "contributions"
+                    } on ${formatHoverDate(day.date)}`}
+                    onMouseEnter={() => onSelectDay(day)}
+                    onFocus={() => onSelectDay(day)}
+                    onBlur={() => onSelectDay(null)}
+                    className={`aspect-square w-full rounded-[2px] transition-shadow hover:ring-1 hover:ring-neutral-900/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-900 dark:hover:ring-white/60 dark:focus-visible:ring-white ${LEVEL_CLASSES[day.level]}`}
+                  />
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+});
+
+/**
+ * Full-width interactive GitHub green contribution heatmap with aligned
+ * month labels, rightmost auto-scroll on mobile, and inline hover status.
+ */
+export function ContributionGrid({
+  totalContributions,
+  weeks,
+}: ContributionGridProps) {
+  const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);
 
   return (
     <div className="select-none">
-      <div
-        ref={scrollRef}
-        data-lenis-prevent
-        onMouseLeave={() => setHoveredDay(null)}
-        className="overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        <div className="w-full min-w-[640px]">
-          {/* Aligned month labels */}
-          <div className="mb-1.5 grid gap-[3px]" style={gridStyle}>
-            {weeks.map((week, colIndex) => (
-              <div key={week.days[0]?.date ?? colIndex} className="h-4">
-                {monthByCol.has(colIndex) && (
-                  <span className="block font-mono text-[10px] leading-none text-neutral-500">
-                    {monthByCol.get(colIndex)}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* 52-53 week x 7 day full-width CSS grid */}
-          <div className="grid gap-[3px]" style={gridStyle}>
-            {weeks.map((week, weekIdx) => (
-              <div
-                key={week.days[0]?.date ?? weekIdx}
-                className="flex flex-col gap-[3px]"
-              >
-                {Array.from({ length: 7 }, (_, rowIdx) => {
-                  const day = week.days.find((d) => d.weekday === rowIdx);
-                  if (!day) {
-                    return (
-                      <span
-                        key={rowIdx}
-                        aria-hidden="true"
-                        className="aspect-square w-full rounded-[2px] opacity-0"
-                      />
-                    );
-                  }
-
-                  return (
-                    <button
-                      key={day.date}
-                      type="button"
-                      aria-label={`${day.count} ${
-                        day.count === 1 ? "contribution" : "contributions"
-                      } on ${formatHoverDate(day.date)}`}
-                      onMouseEnter={() => setHoveredDay(day)}
-                      onFocus={() => setHoveredDay(day)}
-                      onBlur={() => setHoveredDay(null)}
-                      className={`aspect-square w-full rounded-[2px] transition-shadow hover:ring-1 hover:ring-neutral-900/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-900 dark:hover:ring-white/60 dark:focus-visible:ring-white ${LEVEL_CLASSES[day.level]}`}
-                    />
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <HeatmapCells weeks={weeks} onSelectDay={setHoveredDay} />
 
       {/* Bottom status + legend */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">

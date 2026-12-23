@@ -101,7 +101,7 @@ export async function getGitHubStats(): Promise<GitHubStatsData | null> {
         query: GITHUB_GRAPHQL_QUERY,
         variables: { login: GITHUB_USERNAME },
       }),
-      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
     });
 
     if (!response.ok) {
