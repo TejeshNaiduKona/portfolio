@@ -189,49 +189,49 @@ export function Navbar() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/60 backdrop-blur-md dark:border-white/10 dark:bg-[#0A0A0A]/60">
-        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-5 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
           <BrandWordmark />
 
-          <div className="flex items-center gap-1 sm:gap-4">
-            <nav
-              aria-label="Primary"
-              className="hidden items-center gap-6 sm:flex"
-            >
-              {NAV_LINKS.map((item) => {
-                const isHash = item.href.startsWith("#");
-                const href = isHash ? `/${item.href}` : item.href;
-                const active = isNavItemActive(item.href);
+          <nav
+            aria-label="Primary"
+            className="hidden items-center justify-self-center gap-7 whitespace-nowrap md:flex xl:gap-8"
+          >
+            {NAV_LINKS.map((item) => {
+              const isHash = item.href.startsWith("#");
+              const href = isHash ? `/${item.href}` : item.href;
+              const active = isNavItemActive(item.href);
 
-                return (
-                  <Link
-                    key={item.href}
-                    href={href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={(event) => {
-                      if (isHash && pathname === "/") {
-                        event.preventDefault();
-                        navigateToSection(item.href);
-                      }
-                    }}
-                    className={`rounded-sm text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
-                      active
-                        ? "font-medium text-neutral-950 dark:text-white"
-                        : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
-                    }`}
-                  >
-                    <LetterSwap text={item.label} />
-                  </Link>
-                );
-              })}
-            </nav>
+              return (
+                <Link
+                  key={item.href}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={(event) => {
+                    if (isHash && pathname === "/") {
+                      event.preventDefault();
+                      navigateToSection(item.href);
+                    }
+                  }}
+                  className={`shrink-0 whitespace-nowrap rounded-sm text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
+                    active
+                      ? "font-medium text-neutral-950 dark:text-white"
+                      : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+                  }`}
+                >
+                  <LetterSwap text={item.label} />
+                </Link>
+              );
+            })}
+          </nav>
 
+          <div className="flex shrink-0 items-center justify-self-end gap-1 md:gap-3">
             <button
               type="button"
               onClick={openPalette}
               aria-label="Open command palette"
-              className="hidden items-center gap-2 rounded-md border border-black/10 bg-white/70 px-2.5 py-1 text-xs text-neutral-600 transition-colors hover:border-black/20 hover:text-neutral-950 dark:border-white/10 dark:bg-neutral-900/70 dark:text-neutral-300 dark:hover:border-white/20 dark:hover:text-white sm:inline-flex"
+              className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-black/10 bg-white/70 px-2.5 py-1 text-xs text-neutral-600 transition-colors hover:border-black/20 hover:text-neutral-950 dark:border-white/10 dark:bg-neutral-900/70 dark:text-neutral-300 dark:hover:border-white/20 dark:hover:text-white md:inline-flex"
             >
-              <Search className="size-3.5" aria-hidden="true" />
+              <Search className="size-3.5 shrink-0" aria-hidden="true" />
               <span>Search</span>
               <kbd className="rounded border border-black/10 bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 dark:border-white/10 dark:bg-neutral-800 dark:text-neutral-400">
                 {isMac ? "⌘ K" : "Ctrl K"}
@@ -250,7 +250,7 @@ export function Navbar() {
                   : "Switch theme (D)"
               }
               aria-label="Toggle color theme"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-neutral-700 transition-colors hover:bg-black/[0.09] hover:text-neutral-950 dark:bg-white/[0.08] dark:text-neutral-300 dark:hover:bg-white/[0.14] dark:hover:text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/[0.05] text-neutral-700 transition-colors hover:bg-black/[0.09] hover:text-neutral-950 dark:bg-white/[0.08] dark:text-neutral-300 dark:hover:bg-white/[0.14] dark:hover:text-white"
             >
               {mounted ? (
                 resolvedTheme === "dark" ? (
@@ -265,7 +265,7 @@ export function Navbar() {
 
             <span
               aria-hidden="true"
-              className="mx-1 h-5 w-px bg-black/10 dark:bg-white/15 sm:hidden"
+              className="mx-1 h-5 w-px bg-black/10 dark:bg-white/15 md:hidden"
             />
 
             <button
@@ -273,7 +273,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/[0.05] hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-white/[0.08] dark:hover:text-white sm:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/[0.05] hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-white/[0.08] dark:hover:text-white md:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="size-4" aria-hidden="true" />
@@ -292,9 +292,9 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18, ease: EASE_SWISS }}
-              className="border-t border-black/5 bg-white/95 px-5 py-3 backdrop-blur-md dark:border-white/10 dark:bg-[#0A0A0A]/95 sm:hidden"
+              className="border-t border-black/5 bg-white/95 px-5 py-3 backdrop-blur-md dark:border-white/10 dark:bg-[#0A0A0A]/95 sm:px-8 md:hidden"
             >
-              <ul className="mx-auto flex max-w-3xl flex-col gap-1">
+              <ul className="mx-auto flex max-w-6xl flex-col gap-1">
                 {NAV_LINKS.map((item) => {
                   const isHash = item.href.startsWith("#");
                   const href = isHash ? `/${item.href}` : item.href;

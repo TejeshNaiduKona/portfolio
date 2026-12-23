@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { BlurFade } from "@/components/motion/BlurFade";
 import { IstClock } from "@/components/ui/IstClock";
@@ -16,11 +17,15 @@ export function Hero() {
       <BlurFade delay={0.18}>
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-5">
           <div className="flex items-center gap-4">
-            <div
-              aria-label="Kona Tejesh Naidu monogram"
-              className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-md border border-black/10 bg-neutral-100 font-mono text-lg font-semibold tracking-tight text-neutral-900 shadow-xs dark:border-white/15 dark:bg-neutral-900 dark:text-neutral-100 sm:h-24 sm:w-24 sm:text-xl"
-            >
-              KT
+            <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-md border border-black/10 bg-neutral-100 shadow-xs dark:border-white/15 dark:bg-neutral-900 sm:h-24 sm:w-24">
+              <Image
+                src="/avatar.jpg"
+                alt="Kona Tejesh Naidu"
+                fill
+                priority
+                sizes="(max-width: 640px) 76px, 96px"
+                className="object-cover"
+              />
             </div>
 
             <div className="min-w-0 space-y-1.5">
