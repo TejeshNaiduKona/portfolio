@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { getGitHubStats } from "@/lib/github";
+import { BlurFade } from "@/components/motion/BlurFade";
 import { ContributionGrid } from "@/components/ui/ContributionGrid";
 
 const GITHUB_PROFILE_URL = "https://github.com/TejeshNaiduKona";
@@ -33,40 +34,42 @@ export async function GitHubStats() {
   const stats = await getGitHubStats();
 
   return (
-    <div
-      aria-labelledby="open-source-heading"
-      className="mx-auto mt-14 w-full max-w-3xl px-5 sm:px-6"
-    >
-      <div className="flex items-baseline justify-between border-b border-dashed border-neutral-200 pb-3 dark:border-neutral-800">
-        <h2
-          id="open-source-heading"
-          className="font-serif-display text-2xl font-normal not-italic tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-[28px]"
-        >
-          GitHub Activity
-        </h2>
+    <BlurFade inView delay={0.12}>
+      <div
+        aria-labelledby="open-source-heading"
+        className="mx-auto mt-14 w-full max-w-3xl px-5 sm:px-6"
+      >
+        <div className="flex items-baseline justify-between border-b border-dashed border-neutral-200 pb-3 dark:border-neutral-800">
+          <h2
+            id="open-source-heading"
+            className="font-serif-display text-[28px] font-normal not-italic tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-[34px]"
+          >
+            GitHub Activity
+          </h2>
 
-        <a
-          href={GITHUB_PROFILE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[13px] text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
-        >
-          <span>View GitHub</span>
-          <ArrowUpRight className="size-3.5" aria-hidden="true" />
-        </a>
+          <a
+            href={GITHUB_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[13px] text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
+          >
+            <span>View GitHub</span>
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </a>
+        </div>
+
+        {stats ? (
+          <ContributionGrid
+            totalContributions={stats.totalContributions}
+            weeks={stats.weeks}
+          />
+        ) : (
+          <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
+            Contribution calendar is available once{" "}
+            <code className="font-mono">GITHUB_TOKEN</code> is configured.
+          </p>
+        )}
       </div>
-
-      {stats ? (
-        <ContributionGrid
-          totalContributions={stats.totalContributions}
-          weeks={stats.weeks}
-        />
-      ) : (
-        <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
-          Contribution calendar is available once{" "}
-          <code className="font-mono">GITHUB_TOKEN</code> is configured.
-        </p>
-      )}
-    </div>
+    </BlurFade>
   );
 }

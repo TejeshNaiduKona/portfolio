@@ -28,15 +28,15 @@ export function BrandWordmark() {
       aria-label="Kona Tejesh Naidu — Home"
       className="group inline-flex items-baseline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
     >
-      <span className="font-serif-display text-2xl italic leading-none tracking-tight text-neutral-900 dark:text-neutral-100">
+      <span className="font-serif-display text-[28px] italic leading-none tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-[30px]">
         Tejesh
         <span className="text-emerald-500 dark:text-lime-300">.</span>
       </span>
       <span
         aria-hidden="true"
-        className="pointer-events-none hidden w-0 overflow-visible whitespace-nowrap sm:block"
+        className="pointer-events-none hidden w-0 overflow-visible whitespace-nowrap md:block"
       >
-        <span className="brand-reveal-mask ml-2 inline-block font-sans text-[13px] font-normal leading-none text-neutral-500 dark:text-neutral-400/80">
+        <span className="brand-reveal-mask ml-2 inline-block font-sans text-[14px] font-normal leading-none text-neutral-600 dark:text-neutral-300">
           Kona Tejesh Naidu
         </span>
       </span>

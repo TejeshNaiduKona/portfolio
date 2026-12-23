@@ -1,14 +1,8 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Copy,
-  FileText,
-  Mail,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Copy, FileText, Mail } from "lucide-react";
+import { BlurFade } from "@/components/motion/BlurFade";
 
 interface ContactFormProps {
   email: string;
@@ -207,7 +201,8 @@ export function ContactForm({
 
   return (
     <div>
-      <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
+      <BlurFade delay={0.2}>
+        <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <label
@@ -389,9 +384,11 @@ export function ContactForm({
             <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         </div>
-      </form>
+        </form>
+      </BlurFade>
 
-      <div className="mt-12 border-t border-dashed border-neutral-200 pt-10 text-center dark:border-neutral-800">
+      <BlurFade delay={0.35}>
+        <div className="mt-12 border-t border-dashed border-neutral-200 pt-10 text-center dark:border-neutral-800">
         <p className="text-xs text-neutral-500 dark:text-neutral-400">
           Or find me here
         </p>
@@ -420,7 +417,8 @@ export function ContactForm({
             );
           })}
         </div>
-      </div>
+        </div>
+      </BlurFade>
     </div>
   );
 }

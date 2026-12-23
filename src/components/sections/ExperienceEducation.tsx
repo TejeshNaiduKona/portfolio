@@ -1,4 +1,5 @@
 import { EDUCATION_ITEMS, EXPERIENCE_ITEMS } from "@/data/experience";
+import { BlurFade } from "@/components/motion/BlurFade";
 import { ExperienceEducationTabs } from "@/components/sections/ExperienceEducationTabs";
 
 /**
@@ -11,10 +12,12 @@ export function ExperienceEducation() {
       aria-labelledby="experience-heading"
       className="mx-auto w-full max-w-3xl scroll-mt-20 px-5 py-12 sm:px-6"
     >
-      <ExperienceEducationTabs
-        experience={EXPERIENCE_ITEMS}
-        education={EDUCATION_ITEMS}
-      />
+      <BlurFade inView delay={0.12}>
+        <ExperienceEducationTabs
+          experience={EXPERIENCE_ITEMS}
+          education={EDUCATION_ITEMS}
+        />
+      </BlurFade>
     </section>
   );
 }

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { ArrowRight, LayoutGrid, List } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { ProjectCard } from "@/components/ui/ProjectCard";
-import { RevealBlock } from "@/components/motion/RevealBlock";
 
 interface ProjectsFeedProps {
   projects: readonly Project[];
@@ -30,7 +29,7 @@ export function ProjectsFeed({ projects }: ProjectsFeedProps) {
       <div className="mb-6 flex items-center justify-between gap-4 border-b border-dashed border-neutral-200 pb-3 dark:border-neutral-800">
         <h2
           id="projects-heading"
-          className="font-serif-display text-2xl font-normal not-italic tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-[28px]"
+          className="font-serif-display text-[28px] font-normal not-italic tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-[34px]"
         >
           Projects
         </h2>
@@ -73,7 +72,7 @@ export function ProjectsFeed({ projects }: ProjectsFeedProps) {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-1 text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+              className="inline-flex items-center gap-1 text-[13px] font-medium text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
             >
               <span>{showAll ? "Show fewer" : "View all"}</span>
               <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -84,18 +83,14 @@ export function ProjectsFeed({ projects }: ProjectsFeedProps) {
 
       {layout === "grid" ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {visibleProjects.map((project, index) => (
-            <RevealBlock key={project.slug} delay={index * 0.05}>
-              <ProjectCard project={project} layout="grid" />
-            </RevealBlock>
+          {visibleProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} layout="grid" />
           ))}
         </div>
       ) : (
         <div>
-          {visibleProjects.map((project, index) => (
-            <RevealBlock key={project.slug} delay={index * 0.05}>
-              <ProjectCard project={project} layout="list" />
-            </RevealBlock>
+          {visibleProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} layout="list" />
           ))}
         </div>
       )}

@@ -33,6 +33,9 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+const HOME_SECTION_IDS = ["about", "projects", "experience"] as const;
+type HomeSectionId = (typeof HOME_SECTION_IDS)[number];
+
 const emptySubscribe = () => () => {};
 
 function useIsMounted() {
@@ -44,8 +47,8 @@ function useIsMounted() {
 }
 
 /**
- * Sticky glass navbar with section links, lazy-loaded Ctrl/Cmd+K Command Palette,
- * and radial theme toggle.
+ * Sticky glass navbar with section links, active section tracking,
+ * lazy-loaded Ctrl/Cmd+K Command Palette, and radial theme toggle.
  */
 export function Navbar() {
   const pathname = usePathname();
@@ -60,10 +63,47 @@ export function Navbar() {
   const [paletteMounted, setPaletteMounted] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeHomeSection, setActiveHomeSection] =
+    useState<HomeSectionId>("about");
 
   useEffect(() => {
     toggleThemeRef.current = toggleThemeWithWipe;
   }, [toggleThemeWithWipe]);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const updateActiveSection = () => {
+      const scrollY = window.scrollY;
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+      const probeY =
+        scrollY + 120 + progress * Math.max(0, window.innerHeight - 220);
+
+      let current: HomeSectionId = "about";
+      for (const id of HOME_SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && probeY >= el.offsetTop) {
+          current = id;
+        }
+      }
+
+      setActiveHomeSection((prev) => (prev === current ? prev : current));
+    };
+
+    const rafId = window.requestAnimationFrame(updateActiveSection);
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, [pathname]);
 
   const isMac = mounted
     ? /Mac|iPhone|iPad|iPod/i.test(navigator.platform)
@@ -135,31 +175,49 @@ export function Navbar() {
     [lenis, pathname, router]
   );
 
+  const isNavItemActive = (href: string): boolean => {
+    if (href === "/contact") return pathname === "/contact";
+    if (pathname === "/") {
+      return href === `#${activeHomeSection}`;
+    }
+    if (pathname.startsWith("/work/")) {
+      return href === "#projects";
+    }
+    return false;
+  };
+
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/60 backdrop-blur-md dark:border-white/10 dark:bg-[#0A0A0A]/60">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-5 sm:px-6">
           <BrandWordmark />
 
-          <div className="flex items-center gap-1 sm:gap-3">
+          <div className="flex items-center gap-1 sm:gap-4">
             <nav
               aria-label="Primary"
-              className="hidden items-center gap-4 sm:flex sm:gap-5"
+              className="hidden items-center gap-6 sm:flex"
             >
               {NAV_LINKS.map((item) => {
                 const isHash = item.href.startsWith("#");
                 const href = isHash ? `/${item.href}` : item.href;
+                const active = isNavItemActive(item.href);
+
                 return (
                   <Link
                     key={item.href}
                     href={href}
+                    aria-current={active ? "page" : undefined}
                     onClick={(event) => {
                       if (isHash && pathname === "/") {
                         event.preventDefault();
                         navigateToSection(item.href);
                       }
                     }}
-                    className="rounded-sm text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 dark:focus-visible:outline-neutral-100"
+                    className={`rounded-sm text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
+                      active
+                        ? "font-medium text-neutral-950 dark:text-white"
+                        : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+                    }`}
                   >
                     <LetterSwap text={item.label} />
                   </Link>
@@ -171,7 +229,7 @@ export function Navbar() {
               type="button"
               onClick={openPalette}
               aria-label="Open command palette"
-              className="hidden items-center gap-2 rounded-md border border-black/10 bg-white/70 px-2.5 py-1 text-xs text-neutral-600 transition-colors hover:border-black/20 hover:text-neutral-900 dark:border-white/10 dark:bg-neutral-900/70 dark:text-neutral-400 dark:hover:border-white/20 dark:hover:text-neutral-100 sm:inline-flex"
+              className="hidden items-center gap-2 rounded-md border border-black/10 bg-white/70 px-2.5 py-1 text-xs text-neutral-600 transition-colors hover:border-black/20 hover:text-neutral-950 dark:border-white/10 dark:bg-neutral-900/70 dark:text-neutral-300 dark:hover:border-white/20 dark:hover:text-white sm:inline-flex"
             >
               <Search className="size-3.5" aria-hidden="true" />
               <span>Search</span>
@@ -192,7 +250,7 @@ export function Navbar() {
                   : "Switch theme (D)"
               }
               aria-label="Toggle color theme"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-neutral-700 transition-colors hover:bg-black/[0.09] hover:text-neutral-900 dark:bg-white/[0.08] dark:text-neutral-300 dark:hover:bg-white/[0.14] dark:hover:text-neutral-100"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-neutral-700 transition-colors hover:bg-black/[0.09] hover:text-neutral-950 dark:bg-white/[0.08] dark:text-neutral-300 dark:hover:bg-white/[0.14] dark:hover:text-white"
             >
               {mounted ? (
                 resolvedTheme === "dark" ? (
@@ -215,7 +273,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/[0.05] hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-white/[0.08] dark:hover:text-neutral-100 sm:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-black/[0.05] hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-white/[0.08] dark:hover:text-white sm:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="size-4" aria-hidden="true" />
@@ -240,10 +298,12 @@ export function Navbar() {
                 {NAV_LINKS.map((item) => {
                   const isHash = item.href.startsWith("#");
                   const href = isHash ? `/${item.href}` : item.href;
+                  const active = isNavItemActive(item.href);
                   return (
                     <li key={item.href}>
                       <Link
                         href={href}
+                        aria-current={active ? "page" : undefined}
                         onClick={(event) => {
                           if (isHash && pathname === "/") {
                             event.preventDefault();
@@ -252,7 +312,11 @@ export function Navbar() {
                             setMobileMenuOpen(false);
                           }
                         }}
-                        className="block rounded-md py-2 text-sm text-neutral-700 transition-colors hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:text-neutral-300 dark:hover:text-neutral-100 dark:focus-visible:outline-neutral-100"
+                        className={`block rounded-md py-2 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
+                          active
+                            ? "font-medium text-neutral-950 dark:text-white"
+                            : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+                        }`}
                       >
                         <LetterSwap text={item.label} />
                       </Link>
@@ -263,7 +327,7 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={openPalette}
-                    className="flex w-full items-center gap-2 rounded-md py-2 text-left text-sm text-neutral-700 transition-colors hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-neutral-100"
+                    className="flex w-full items-center gap-2 rounded-md py-2 text-left text-[15px] text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
                   >
                     <Search
                       className="size-4 text-neutral-500"

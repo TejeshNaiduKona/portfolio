@@ -74,7 +74,7 @@ export function ProjectCard({
                 <span>{project.year}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-base font-semibold tracking-tight text-neutral-900 transition-opacity group-hover:opacity-75 dark:text-neutral-100">
+                <h3 className="text-[16px] font-semibold tracking-tight text-neutral-900 transition-opacity group-hover:opacity-75 dark:text-neutral-100">
                   {project.title}
                 </h3>
                 <ArrowUpRight
@@ -82,7 +82,7 @@ export function ProjectCard({
                   aria-hidden="true"
                 />
               </div>
-              <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <p className="text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-300">
                 {project.tagline}
               </p>
             </div>
@@ -115,7 +115,7 @@ export function ProjectCard({
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-lg font-semibold tracking-tight text-neutral-900 transition-opacity group-hover:opacity-75 dark:text-neutral-100 sm:text-xl">
+              <h3 className="text-[16px] font-semibold tracking-tight text-neutral-900 transition-opacity group-hover:opacity-75 dark:text-neutral-100 sm:text-lg">
                 {project.title}
               </h3>
               <ArrowUpRight
@@ -124,7 +124,7 @@ export function ProjectCard({
               />
             </div>
 
-            <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            <p className="text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-300">
               {project.tagline}
             </p>
           </div>

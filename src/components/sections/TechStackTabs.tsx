@@ -39,7 +39,7 @@ export function TechStackTabs({ categories, items }: TechStackTabsProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveCategory(category)}
-              className={`relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
+              className={`relative rounded-md px-3 py-1.5 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
                 isActive
                   ? "text-neutral-950 dark:text-neutral-50"
                   : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
@@ -104,7 +104,7 @@ export function TechStackTabs({ categories, items }: TechStackTabsProps) {
                       },
                     }
               }
-              className="group inline-flex items-center gap-2 rounded-lg border border-neutral-200/90 bg-neutral-100/60 px-3 py-1.5 text-xs font-medium text-neutral-600 transition-all duration-200 hover:-translate-y-[1px] hover:border-neutral-300 hover:bg-white hover:text-neutral-950 dark:border-neutral-800/90 dark:bg-neutral-900/60 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:bg-neutral-800/90 dark:hover:text-neutral-50"
+              className="group inline-flex items-center gap-2 rounded-lg border border-neutral-200/90 bg-neutral-100/60 px-3 py-1.5 text-[14px] font-medium text-neutral-700 transition-all duration-200 hover:-translate-y-[1px] hover:border-neutral-300 hover:bg-white hover:text-neutral-950 dark:border-neutral-800/90 dark:bg-neutral-900/60 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:bg-neutral-800/90 dark:hover:text-neutral-50"
             >
               <TechIcon
                 iconKey={item.iconKey}

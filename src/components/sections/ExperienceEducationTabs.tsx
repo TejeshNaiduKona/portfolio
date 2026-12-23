@@ -34,7 +34,7 @@ export function ExperienceEducationTabs({
       <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-dashed border-neutral-200 pb-3 dark:border-neutral-800">
         <h2
           id="experience-heading"
-          className="font-serif-display text-2xl font-normal not-italic tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-[28px]"
+          className="font-serif-display text-[28px] font-normal not-italic tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-[34px]"
         >
           Background
         </h2>
@@ -53,7 +53,7 @@ export function ExperienceEducationTabs({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative rounded-md px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
+                className={`relative rounded-md px-3 py-1 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
                   isActive
                     ? "text-neutral-950 dark:text-neutral-50"
                     : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
@@ -113,10 +113,10 @@ export function ExperienceEducationTabs({
             <article key={`${entry.role}-${entry.organization}`} className="py-5">
               <div className="flex flex-col justify-between gap-1.5 sm:flex-row sm:items-baseline">
                 <div>
-                  <h3 className="text-base font-medium tracking-tight text-neutral-900 dark:text-neutral-100">
+                  <h3 className="text-[16px] font-medium tracking-tight text-neutral-900 dark:text-neutral-100">
                     {entry.role}
                   </h3>
-                  <p className="text-sm text-neutral-600 dark:text-neutral-400">
+                  <p className="text-[15px] text-neutral-700 dark:text-neutral-300">
                     {entry.organization} &middot; {entry.location}
                   </p>
                 </div>
@@ -131,7 +131,7 @@ export function ExperienceEducationTabs({
                 </div>
               </div>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <p className="mt-2.5 text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-300">
                 {entry.summary}
               </p>
             </article>
