@@ -77,26 +77,36 @@ const HeatmapCells = memo(function HeatmapCells({
     }
   }, [weeks.length]);
 
-  const monthByCol = useMemo(() => {
-    const map = new Map<number, string>();
-    let lastMonth = -1;
-    let lastLabelCol = -4;
+  const monthLabels = useMemo(() => {
+    const labels: Array<{ weekIndex: number; label: string }> = [];
 
-    weeks.forEach((week, colIndex) => {
-      const firstDay = week.days[0];
-      if (!firstDay) return;
-      const monthIndex = new Date(`${firstDay.date}T00:00:00Z`).getUTCMonth();
-
-      if (monthIndex !== lastMonth) {
-        if (colIndex - lastLabelCol >= 3) {
-          map.set(colIndex, MONTH_NAMES[monthIndex] ?? "");
-          lastLabelCol = colIndex;
-        }
-        lastMonth = monthIndex;
-      }
+    weeks.forEach((week, weekIndex) => {
+      const monthStartDay = week.days.find((d) => d.date.endsWith("-01"));
+      if (!monthStartDay) return;
+      const monthIndex = new Date(
+        `${monthStartDay.date}T00:00:00Z`
+      ).getUTCMonth();
+      labels.push({
+        weekIndex,
+        label: MONTH_NAMES[monthIndex] ?? "",
+      });
     });
 
-    return map;
+    const firstDay = weeks[0]?.days[0];
+    if (
+      firstDay &&
+      (labels.length === 0 || labels[0].weekIndex >= 3)
+    ) {
+      const startMonthIndex = new Date(
+        `${firstDay.date}T00:00:00Z`
+      ).getUTCMonth();
+      labels.unshift({
+        weekIndex: 0,
+        label: MONTH_NAMES[startMonthIndex] ?? "",
+      });
+    }
+
+    return labels;
   }, [weeks]);
 
   const gridStyle = useMemo(
@@ -115,15 +125,15 @@ const HeatmapCells = memo(function HeatmapCells({
     >
       <div className="w-full min-w-[640px]">
         {/* Aligned month labels */}
-        <div className="mb-1.5 grid gap-[3px]" style={gridStyle}>
-          {weeks.map((week, colIndex) => (
-            <div key={week.days[0]?.date ?? colIndex} className="h-4">
-              {monthByCol.has(colIndex) && (
-                <span className="block font-mono text-[10px] leading-none text-neutral-500">
-                  {monthByCol.get(colIndex)}
-                </span>
-              )}
-            </div>
+        <div className="mb-1.5 grid h-4 gap-[3px]" style={gridStyle}>
+          {monthLabels.map((marker) => (
+            <span
+              key={`${marker.weekIndex}-${marker.label}`}
+              style={{ gridColumnStart: marker.weekIndex + 1 }}
+              className="row-start-1 w-0 overflow-visible whitespace-nowrap font-mono text-[10px] leading-none text-neutral-500"
+            >
+              {marker.label}
+            </span>
           ))}
         </div>
 

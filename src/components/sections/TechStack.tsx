@@ -10,10 +10,10 @@ export function TechStack() {
       aria-labelledby="stack-heading"
       className="mx-auto mt-12 w-full max-w-3xl px-5 sm:px-6"
     >
-      <div className="border-b border-neutral-200 pb-3 dark:border-neutral-800">
+      <div className="border-b border-dashed border-neutral-200 pb-3 dark:border-neutral-800">
         <h2
           id="stack-heading"
-          className="font-serif-display text-2xl not-italic tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-[28px]"
+          className="font-serif-display text-2xl font-normal not-italic tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-[28px]"
         >
           Tech Stack
         </h2>

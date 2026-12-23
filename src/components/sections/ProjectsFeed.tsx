@@ -27,10 +27,10 @@ export function ProjectsFeed({ projects }: ProjectsFeedProps) {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between gap-4">
+      <div className="mb-6 flex items-center justify-between gap-4 border-b border-dashed border-neutral-200 pb-3 dark:border-neutral-800">
         <h2
           id="projects-heading"
-          className="text-xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
+          className="font-serif-display text-2xl font-normal not-italic tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-[28px]"
         >
           Projects
         </h2>
