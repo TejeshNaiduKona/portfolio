@@ -20,7 +20,7 @@ export function Hero() {
             <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-md border border-black/10 bg-neutral-100 shadow-xs dark:border-white/15 dark:bg-neutral-900 sm:h-24 sm:w-24">
               <Image
                 src="/avatar.jpg"
-                alt="Kona Tejesh Naidu"
+                alt="Tejesh Naidu Kona"
                 fill
                 priority
                 sizes="(max-width: 640px) 76px, 96px"
@@ -34,7 +34,7 @@ export function Hero() {
                   id="hero-heading"
                   className="whitespace-nowrap text-[21px] font-medium leading-none tracking-[-0.025em] text-neutral-950 dark:text-neutral-50 sm:text-[34px]"
                 >
-                  Kona Tejesh Naidu
+                  Tejesh Naidu Kona
                 </h1>
                 <span className="shrink-0 whitespace-nowrap text-xs leading-none text-neutral-500 dark:text-neutral-400 sm:text-[15px]">
                   he/him

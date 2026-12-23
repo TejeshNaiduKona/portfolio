@@ -37,7 +37,7 @@ export function BrandWordmark() {
         className="pointer-events-none hidden w-0 overflow-visible whitespace-nowrap lg:block"
       >
         <span className="brand-reveal-mask ml-2.5 hidden font-sans text-[14px] font-normal leading-none text-neutral-600 dark:text-neutral-300 lg:inline-block">
-          Kona Tejesh Naidu
+          Tejesh Naidu Kona
         </span>
       </span>
     </Link>

@@ -10,7 +10,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto w-full max-w-3xl scroll-mt-20 px-5 py-12 sm:px-6"
+      className="mx-auto w-full max-w-3xl scroll-mt-20 px-5 pb-0 pt-3 sm:px-6 sm:pt-4"
     >
       <BlurFade inView delay={0.12}>
         <div className="border-b border-dashed border-neutral-200 pb-3 dark:border-neutral-800">
@@ -22,7 +22,7 @@ export function ContactSection() {
           </h2>
         </div>
 
-        <div className="flex flex-col items-center py-10 text-center sm:py-12">
+        <div className="flex flex-col items-center pb-3 pt-5 text-center sm:pb-4 sm:pt-6">
           <p className="max-w-[44ch] text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-300 sm:text-[16px]">
             Hiring an AI or software engineer? I&apos;d love to hear what your
             team is building.
@@ -30,7 +30,7 @@ export function ContactSection() {
 
           <Link
             href="/contact"
-            className="group relative mt-9 inline-flex flex-col items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
+            className="group relative mt-5 inline-flex flex-col items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
           >
             {/* Peeking crab mascot gripping the top edge of the pill */}
             <svg

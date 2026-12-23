@@ -10,7 +10,7 @@ export function ExperienceEducation() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="mx-auto w-full max-w-3xl scroll-mt-20 px-5 py-12 sm:px-6"
+      className="mx-auto w-full max-w-3xl scroll-mt-20 px-5 pb-2 pt-10 sm:px-6 sm:pb-3"
     >
       <BlurFade inView delay={0.12}>
         <ExperienceEducationTabs
