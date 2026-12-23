@@ -23,9 +23,9 @@ export function BlurFade({
   children,
   className,
   delay = 0,
-  duration = 0.8,
-  yOffset = 14,
-  blur = "10px",
+  duration = 0.62,
+  yOffset = 12,
+  blur = "8px",
   inView = false,
 }: BlurFadeProps) {
   const shouldReduceMotion = useReducedMotion();
