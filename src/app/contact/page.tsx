@@ -36,7 +36,10 @@ export default function ContactPage() {
           </p>
         </header>
 
-        <ContactForm />
+        <ContactForm
+          email="ktejeshnaidu@gmail.com"
+          linkedinUrl="https://www.linkedin.com/in/ktejeshnaidu"
+        />
       </main>
 
       <Footer />

@@ -79,32 +79,27 @@ const HeatmapCells = memo(function HeatmapCells({
 
   const monthLabels = useMemo(() => {
     const labels: Array<{ weekIndex: number; label: string }> = [];
+    let lastMonth = -1;
 
-    weeks.forEach((week, weekIndex) => {
-      const monthStartDay = week.days.find((d) => d.date.endsWith("-01"));
-      if (!monthStartDay) return;
-      const monthIndex = new Date(
-        `${monthStartDay.date}T00:00:00Z`
-      ).getUTCMonth();
-      labels.push({
-        weekIndex,
-        label: MONTH_NAMES[monthIndex] ?? "",
-      });
+    weeks.forEach((week, colIndex) => {
+      const firstDay = week.days[0];
+      if (!firstDay) return;
+      const month = new Date(`${firstDay.date}T00:00:00Z`).getUTCMonth();
+
+      if (month !== lastMonth) {
+        lastMonth = month;
+        const prev = labels[labels.length - 1];
+        const targetCol =
+          prev && colIndex - prev.weekIndex < 2 ? prev.weekIndex + 2 : colIndex;
+
+        if (targetCol < weeks.length) {
+          labels.push({
+            weekIndex: targetCol,
+            label: MONTH_NAMES[month] ?? "",
+          });
+        }
+      }
     });
-
-    const firstDay = weeks[0]?.days[0];
-    if (
-      firstDay &&
-      (labels.length === 0 || labels[0].weekIndex >= 3)
-    ) {
-      const startMonthIndex = new Date(
-        `${firstDay.date}T00:00:00Z`
-      ).getUTCMonth();
-      labels.unshift({
-        weekIndex: 0,
-        label: MONTH_NAMES[startMonthIndex] ?? "",
-      });
-    }
 
     return labels;
   }, [weeks]);
@@ -121,16 +116,16 @@ const HeatmapCells = memo(function HeatmapCells({
       ref={scrollRef}
       data-lenis-prevent
       onMouseLeave={() => onSelectDay(null)}
-      className="overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
-      <div className="w-full min-w-[640px]">
+      <div className="w-full min-w-[660px]">
         {/* Aligned month labels */}
-        <div className="mb-1.5 grid h-4 gap-[3px]" style={gridStyle}>
+        <div className="mb-1.5 grid gap-[3px]" style={gridStyle}>
           {monthLabels.map((marker) => (
             <span
               key={`${marker.weekIndex}-${marker.label}`}
               style={{ gridColumnStart: marker.weekIndex + 1 }}
-              className="row-start-1 w-0 overflow-visible whitespace-nowrap font-mono text-[10px] leading-none text-neutral-500"
+              className="row-start-1 w-0 overflow-visible whitespace-nowrap font-sans text-[12px] leading-none text-neutral-500 dark:text-neutral-400"
             >
               {marker.label}
             </span>
@@ -189,17 +184,15 @@ export function ContributionGrid({
   const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);
 
   return (
-    <div className="select-none">
+    <div className="mt-3 w-full select-none">
       <HeatmapCells weeks={weeks} onSelectDay={setHoveredDay} />
 
       {/* Bottom status + legend */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-neutral-500 tabular-nums dark:text-neutral-400">
+      <div className="mt-2.5 flex w-full flex-wrap items-center justify-between gap-3">
+        <p className="text-[13px] leading-none text-neutral-950 tabular-nums dark:text-neutral-100">
           {hoveredDay ? (
             <>
-              <span className="font-medium text-neutral-900 dark:text-neutral-100">
-                {hoveredDay.count}
-              </span>{" "}
+              <span className="font-medium">{hoveredDay.count}</span>{" "}
               {hoveredDay.count === 1 ? "contribution" : "contributions"} on{" "}
               {formatHoverDate(hoveredDay.date)}
             </>
@@ -211,7 +204,7 @@ export function ContributionGrid({
           )}
         </p>
 
-        <div className="flex items-center gap-1.5 font-mono text-[11px] text-neutral-500">
+        <div className="flex items-center gap-1.5 font-sans text-[12px] leading-none text-neutral-500 dark:text-neutral-400">
           <span>Less</span>
           <span className="flex items-center gap-[3px]" aria-hidden="true">
             {([0, 1, 2, 3, 4] as const).map((lvl) => (

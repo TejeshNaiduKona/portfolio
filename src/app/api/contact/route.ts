@@ -24,23 +24,23 @@ export async function POST(request: Request) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
-  if (name.length < 2) {
+  if (name.length === 0) {
     return NextResponse.json(
-      { error: "Please enter your name." },
+      { error: "Tell me your name." },
       { status: 400 }
     );
   }
 
   if (!EMAIL_PATTERN.test(email)) {
     return NextResponse.json(
-      { error: "Please enter a valid email address." },
+      { error: "I need a valid email to reply." },
       { status: 400 }
     );
   }
 
   if (message.length < 10) {
     return NextResponse.json(
-      { error: "Please enter a message of at least 10 characters." },
+      { error: "Write a little more (10+ characters)." },
       { status: 400 }
     );
   }

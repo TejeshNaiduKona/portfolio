@@ -56,19 +56,17 @@ export async function GitHubStats() {
         </a>
       </div>
 
-      <div className="mt-5">
-        {stats ? (
-          <ContributionGrid
-            totalContributions={stats.totalContributions}
-            weeks={stats.weeks}
-          />
-        ) : (
-          <p className="text-xs text-neutral-500 dark:text-neutral-400">
-            Contribution calendar is available once{" "}
-            <code className="font-mono">GITHUB_TOKEN</code> is configured.
-          </p>
-        )}
-      </div>
+      {stats ? (
+        <ContributionGrid
+          totalContributions={stats.totalContributions}
+          weeks={stats.weeks}
+        />
+      ) : (
+        <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
+          Contribution calendar is available once{" "}
+          <code className="font-mono">GITHUB_TOKEN</code> is configured.
+        </p>
+      )}
     </div>
   );
 }
