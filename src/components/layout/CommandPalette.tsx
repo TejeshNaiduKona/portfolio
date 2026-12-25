@@ -20,6 +20,7 @@ import {
   Sun,
 } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
+import { copyTextToClipboard } from "@/lib/clipboard";
 import { EASE_SWISS } from "@/lib/motion";
 
 export interface PaletteNavLink {
@@ -110,8 +111,9 @@ export function CommandPalette({
         label: copiedEmail ? "Email copied" : "Copy email address",
         hint: "ktejeshnaidu@gmail.com",
         onSelect: () => {
-          void navigator.clipboard.writeText("ktejeshnaidu@gmail.com");
-          setCopiedEmail(true);
+          void copyTextToClipboard("ktejeshnaidu@gmail.com").then((ok) => {
+            if (ok) setCopiedEmail(true);
+          });
         },
       },
       {

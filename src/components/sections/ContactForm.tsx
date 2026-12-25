@@ -2,7 +2,10 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, Check } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BlurFade } from "@/components/motion/BlurFade";
+import { copyTextToClipboard } from "@/lib/clipboard";
+import { EASE_SWISS } from "@/lib/motion";
 
 interface ContactFormProps {
   email: string;
@@ -17,25 +20,32 @@ interface FieldErrors {
 type SubmitState =
   | { status: "idle" }
   | { status: "submitting" }
-  | { status: "success"; message: string }
+  | { status: "sent" }
   | { status: "error"; message: string };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validateName(value: string): string | undefined {
-  return value.trim().length === 0 ? "Tell me your name." : undefined;
+  const trimmed = value.trim();
+  if (trimmed.length === 0) return "Tell me your name.";
+  if (trimmed.length > 100) return "Please keep your name under 100 characters.";
+  return undefined;
 }
 
 function validateEmail(value: string): string | undefined {
-  return !EMAIL_PATTERN.test(value.trim())
+  const trimmed = value.trim();
+  return trimmed.length > 254 || !EMAIL_PATTERN.test(trimmed)
     ? "I need a valid email to reply."
     : undefined;
 }
 
 function validateMessage(value: string): string | undefined {
-  return value.trim().length < 10
-    ? "Write a little more (10+ characters)."
-    : undefined;
+  const trimmed = value.trim();
+  if (trimmed.length < 10) return "Write a little more (10+ characters).";
+  if (trimmed.length > 2000) {
+    return "Please keep your message under 2,000 characters.";
+  }
+  return undefined;
 }
 
 const INPUT_BASE_CLASSES =
@@ -48,18 +58,21 @@ const INPUT_ERROR_BORDER =
   "border-red-500/80 focus:border-red-500 dark:border-red-500/70 dark:focus:border-red-400";
 
 /**
- * Interactive contact form submitting to `/api/contact` with custom inline
- * validation, copy-email button, and graceful fallback.
+ * Interactive contact form submitting directly to Web3Forms from the browser
+ * with custom inline validation, botcheck honeypot, and email fallback.
  */
 export function ContactForm({ email: portfolioEmail }: ContactFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [copied, setCopied] = useState(false);
+  const [submittedName, setSubmittedName] = useState("");
   const [submitState, setSubmitState] = useState<SubmitState>({
     status: "idle",
   });
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (!copied) return;
@@ -67,12 +80,19 @@ export function ContactForm({ email: portfolioEmail }: ContactFormProps) {
     return () => clearTimeout(timer);
   }, [copied]);
 
+  useEffect(() => {
+    if (submitState.status !== "sent") return;
+    const timer = window.setTimeout(() => {
+      setSubmitState({ status: "idle" });
+      setSubmittedName("");
+    }, 10000);
+    return () => window.clearTimeout(timer);
+  }, [submitState.status]);
+
   const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(portfolioEmail);
+    const ok = await copyTextToClipboard(portfolioEmail);
+    if (ok) {
       setCopied(true);
-    } catch {
-      // Clipboard API unavailable in restricted contexts; mailto link remains clickable.
     }
   };
 
@@ -90,59 +110,137 @@ export function ContactForm({ email: portfolioEmail }: ContactFormProps) {
       return;
     }
 
+    if (botcheck) {
+      setSubmittedName(name.trim());
+      setName("");
+      setEmail("");
+      setMessage("");
+      setSubmitState({ status: "sent" });
+      return;
+    }
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setSubmitState({
+        status: "error",
+        message: `Direct form delivery is not configured yet. Please write directly to ${portfolioEmail}.`,
+      });
+      return;
+    }
+
     setErrors({});
     setSubmitState({ status: "submitting" });
 
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          message: message.trim(),
+          access_key: accessKey,
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          subject: `Portfolio Inquiry from ${trimmedName}`,
+          botcheck,
         }),
+        signal: AbortSignal.timeout(8000),
       });
 
-      const data = (await response.json()) as {
-        message?: string;
-        error?: string;
-      };
+      const rawText = await response.text();
+      let data: { success?: boolean; message?: string } | null = null;
+      try {
+        data = JSON.parse(rawText) as { success?: boolean; message?: string };
+      } catch {
+        data = null;
+      }
 
-      if (!response.ok) {
+      if (!response.ok || !data?.success) {
         setSubmitState({
           status: "error",
           message:
-            data.error ??
+            data?.message ??
             `Unable to send via form right now. Please write directly to ${portfolioEmail}.`,
         });
         return;
       }
 
+      setSubmittedName(trimmedName);
       setName("");
       setEmail("");
       setMessage("");
-      setSubmitState({
-        status: "success",
-        message:
-          data.message ??
-          "Message sent. Thanks for reaching out — I'll reply soon.",
-      });
+      setSubmitState({ status: "sent" });
     } catch {
       setSubmitState({
         status: "error",
-        message: `Network error while sending. Please write directly to ${portfolioEmail}.`,
+        message: `Unable to reach mail delivery service. Please write directly to ${portfolioEmail}.`,
       });
     }
   };
 
+  const transition = shouldReduceMotion
+    ? { duration: 0.18 }
+    : { duration: 0.28, ease: EASE_SWISS };
+
+  const motionProps = shouldReduceMotion
+    ? {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        exit: { opacity: 0 },
+        transition,
+      }
+    : {
+        initial: { opacity: 0, y: 8 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: -8 },
+        transition,
+      };
+
   return (
     <BlurFade delay={0.2}>
-      <form
-        onSubmit={handleSubmit}
-        noValidate
-        className="mx-auto mt-6 max-w-xl space-y-4 sm:mt-7"
-      >
+      <AnimatePresence mode="wait" initial={false}>
+        {submitState.status === "sent" ? (
+          <motion.div
+            key="contact-confirmation"
+            role="status"
+            aria-live="polite"
+            {...motionProps}
+            className="mx-auto mt-6 flex min-h-[340px] max-w-xl flex-col items-center justify-center px-4 text-center sm:mt-7"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+              <Check className="h-5 w-5" strokeWidth={2.25} aria-hidden="true" />
+            </div>
+            <h2 className="mt-5 text-[21px] font-semibold tracking-tight text-neutral-950 sm:text-[22px] dark:text-white">
+              Thanks, {submittedName || "friend"}! Your message is on its way.
+            </h2>
+            <p className="mt-2 text-[15px] text-neutral-600 dark:text-neutral-400">
+              I read every message and will reply to your email.
+            </p>
+          </motion.div>
+        ) : (
+          <motion.form
+            key="contact-form"
+            {...motionProps}
+            onSubmit={handleSubmit}
+            noValidate
+            className="mx-auto mt-6 max-w-xl space-y-4 sm:mt-7"
+          >
+        <input
+          type="checkbox"
+          name="botcheck"
+          tabIndex={-1}
+          autoComplete="off"
+          checked={botcheck}
+          onChange={(e) => setBotcheck(e.target.checked)}
+          className="hidden"
+          aria-hidden="true"
+        />
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
           <div className="space-y-1.5">
             <label
@@ -262,15 +360,6 @@ export function ContactForm({ email: portfolioEmail }: ContactFormProps) {
           )}
         </div>
 
-        {submitState.status === "success" && (
-          <p
-            role="status"
-            className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs leading-relaxed text-emerald-700 dark:text-emerald-300"
-          >
-            {submitState.message}
-          </p>
-        )}
-
         {submitState.status === "error" && (
           <p
             role="alert"
@@ -321,7 +410,9 @@ export function ContactForm({ email: portfolioEmail }: ContactFormProps) {
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </button>
         </div>
-      </form>
+          </motion.form>
+        )}
+      </AnimatePresence>
     </BlurFade>
   );
 }

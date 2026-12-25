@@ -115,6 +115,7 @@
 }
 
 @media (min-width: 1024px) {
+
   html,
   body {
     scrollbar-width: none;
@@ -128,20 +129,16 @@
 }
 
 .brand-reveal-mask {
-  mask-image: linear-gradient(
-    90deg,
-    #000 0%,
-    #000 42%,
-    transparent 58%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    #000 0%,
-    #000 42%,
-    transparent 58%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(90deg,
+      #000 0%,
+      #000 42%,
+      transparent 58%,
+      transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg,
+      #000 0%,
+      #000 42%,
+      transparent 58%,
+      transparent 100%);
   mask-size: 250% 100%;
   -webkit-mask-size: 250% 100%;
   mask-position: 100% 0;
@@ -184,24 +181,20 @@
 }
 
 .hire-beam-border {
-  background: conic-gradient(
-    from var(--beam-angle),
-    rgba(0, 0, 0, 0.08) 0deg,
-    rgba(0, 0, 0, 0.08) 295deg,
-    rgba(10, 10, 10, 0.72) 335deg,
-    rgba(0, 0, 0, 0.08) 360deg
-  );
+  background: conic-gradient(from var(--beam-angle),
+      rgba(0, 0, 0, 0.08) 0deg,
+      rgba(0, 0, 0, 0.08) 295deg,
+      rgba(10, 10, 10, 0.72) 335deg,
+      rgba(0, 0, 0, 0.08) 360deg);
   animation: hire-beam-spin 4.5s linear infinite;
 }
 
 .dark .hire-beam-border {
-  background: conic-gradient(
-    from var(--beam-angle),
-    rgba(255, 255, 255, 0.12) 0deg,
-    rgba(255, 255, 255, 0.12) 295deg,
-    rgba(255, 255, 255, 0.85) 335deg,
-    rgba(255, 255, 255, 0.12) 360deg
-  );
+  background: conic-gradient(from var(--beam-angle),
+      rgba(255, 255, 255, 0.12) 0deg,
+      rgba(255, 255, 255, 0.12) 295deg,
+      rgba(255, 255, 255, 0.85) 335deg,
+      rgba(255, 255, 255, 0.12) 360deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -411,7 +404,9 @@
   opacity: 1;
 }
 
-@media (hover: none), (pointer: coarse), (max-width: 639px) {
+@media (hover: none),
+(pointer: coarse),
+(max-width: 639px) {
   .tech-icon[data-tech] {
     color: var(--brand-color, currentColor);
   }
@@ -438,12 +433,15 @@
     transform: translate3d(0, -16px, 0);
     opacity: 0;
   }
+
   12% {
     opacity: var(--flake-opacity, 0.75);
   }
+
   85% {
     opacity: var(--flake-opacity, 0.75);
   }
+
   100% {
     transform: translate3d(var(--flake-drift, 14px), 160px, 0);
     opacity: 0;
@@ -451,8 +449,7 @@
 }
 
 .animate-snowfall {
-  animation: footer-snowfall var(--flake-duration, 8s) linear
-    var(--flake-delay, 0s) infinite;
+  animation: footer-snowfall var(--flake-duration, 8s) linear var(--flake-delay, 0s) infinite;
   will-change: transform, opacity;
 }
 
@@ -461,4 +458,30 @@
     animation: none;
     opacity: 0;
   }
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #fafafa inset;
+  box-shadow: 0 0 0 1000px #fafafa inset;
+  -webkit-text-fill-color: #0a0a0a;
+  caret-color: #0a0a0a;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark textarea:-webkit-autofill,
+.dark textarea:-webkit-autofill:hover,
+.dark textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #141414 inset;
+  box-shadow: 0 0 0 1000px #141414 inset;
+  -webkit-text-fill-color: #f5f5f5;
+  caret-color: #f5f5f5;
+  transition: background-color 5000s ease-in-out 0s;
 }
