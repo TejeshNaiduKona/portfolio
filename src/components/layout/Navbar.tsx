@@ -30,10 +30,10 @@ const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "#contact" },
 ] as const;
 
-const HOME_SECTION_IDS = ["about", "projects", "experience"] as const;
+const HOME_SECTION_IDS = ["about", "projects", "experience", "contact"] as const;
 type HomeSectionId = (typeof HOME_SECTION_IDS)[number];
 
 const emptySubscribe = () => () => {};
@@ -84,10 +84,14 @@ export function Navbar() {
         scrollY + 120 + progress * Math.max(0, window.innerHeight - 220);
 
       let current: HomeSectionId = "about";
-      for (const id of HOME_SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (el && probeY >= el.offsetTop) {
-          current = id;
+      if (scrollY >= maxScroll - 16) {
+        current = "contact";
+      } else {
+        for (const id of HOME_SECTION_IDS) {
+          const el = document.getElementById(id);
+          if (el && probeY >= el.offsetTop) {
+            current = id;
+          }
         }
       }
 
@@ -176,11 +180,11 @@ export function Navbar() {
   );
 
   const isNavItemActive = (href: string): boolean => {
-    if (href === "/contact") return pathname === "/contact";
+    if (pathname === "/contact") return href === "#contact";
     if (pathname === "/") {
       return href === `#${activeHomeSection}`;
     }
-    if (pathname.startsWith("/work/")) {
+    if (pathname === "/projects" || pathname.startsWith("/work/")) {
       return href === "#projects";
     }
     return false;

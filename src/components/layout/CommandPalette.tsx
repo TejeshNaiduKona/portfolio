@@ -95,6 +95,16 @@ export function CommandPalette({
 
     const actionItems: CommandItem[] = [
       {
+        id: "action-send-message",
+        group: "Actions",
+        label: "Send a message",
+        hint: "/contact",
+        onSelect: () => {
+          onClose();
+          router.push("/contact");
+        },
+      },
+      {
         id: "action-copy-email",
         group: "Actions",
         label: copiedEmail ? "Email copied" : "Copy email address",

@@ -6,10 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Badge } from "@/components/ui/Badge";
-import { Divider } from "@/components/ui/Divider";
-import { MaskText } from "@/components/motion/MaskText";
-import { RevealBlock } from "@/components/motion/RevealBlock";
+import { BlurFade } from "@/components/motion/BlurFade";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -39,20 +36,24 @@ export async function generateMetadata({
     openGraph: {
       title: `${project.title} — Kona Tejesh Naidu`,
       description: project.summary,
-      ...(project.cover.ready
+      ...(project.coverImage
         ? {
             images: [
               {
-                url: project.cover.src,
-                width: project.cover.width,
-                height: project.cover.height,
-                alt: project.cover.alt,
+                url: project.coverImage,
+                width: 1600,
+                height: 1000,
+                alt: project.coverAlt,
               },
             ],
           }
         : {}),
     },
   };
+}
+
+function isVideoAsset(src: string): boolean {
+  return src.endsWith(".mp4") || src.endsWith(".webm");
 }
 
 export default async function ProjectCaseStudyPage({
@@ -67,249 +68,187 @@ export default async function ProjectCaseStudyPage({
 
   const project = PROJECTS[currentIndex];
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+  const primaryUrl = project.liveUrl ?? project.githubUrl;
+  const primaryLabel = project.ctaLabel ?? `Open ${project.title}`;
+  const hasSecondaryGithub = Boolean(project.liveUrl && project.githubUrl);
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-neutral-900 dark:bg-[#0A0A0A] dark:text-neutral-100">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-6 pb-12 pt-24">
-        <div className="mb-8">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-28 sm:px-6">
+        <BlurFade delay={0.05}>
           <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neutral-500 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
+            href="/projects"
+            className="inline-flex items-center gap-1.5 text-xs text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
-            <span>Back to Projects</span>
+            <span>Projects</span>
           </Link>
-        </div>
 
-        <header className="space-y-6 pb-10">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-3 font-mono text-xs uppercase tracking-widest text-neutral-500 tabular-nums dark:border-white/10">
-            <span>
-              {project.index} / {project.role}
-            </span>
-            <span>{project.year}</span>
-          </div>
+          <header className="mt-6">
+            <p className="font-mono text-xs text-neutral-500 tabular-nums dark:text-neutral-400">
+              {project.role} &middot; {project.year}
+            </p>
 
-          <div className="space-y-4">
-            <MaskText
-              as="h1"
-              immediate
-              className="text-3xl font-semibold tracking-tight text-neutral-900 leading-[1.08] dark:text-neutral-100 sm:text-4xl"
-            >
+            <h1 className="mt-3 font-serif-display text-4xl font-normal not-italic tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-5xl">
               {project.title}
-            </MaskText>
-            <RevealBlock immediate delay={0.08}>
-              <p className="text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
-                {project.summary}
-              </p>
-            </RevealBlock>
+            </h1>
 
-            <RevealBlock
-              immediate
-              delay={0.14}
-              className="flex flex-wrap items-center justify-between gap-4 pt-1"
-            >
-              <div className="flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <Badge key={tech}>{tech}</Badge>
-                ))}
-              </div>
+            <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-[17px]">
+              {project.tagline}
+            </p>
 
-              {(project.links.live || project.links.repo) && (
-                <div className="flex flex-wrap items-center gap-4">
-                  {project.links.live && (
-                    <a
-                      href={project.links.live.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-neutral-900 transition-opacity hover:opacity-70 dark:text-neutral-100"
-                    >
-                      <span>{project.links.live.label}</span>
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                  {project.links.repo && (
-                    <a
-                      href={project.links.repo.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-neutral-900 transition-opacity hover:opacity-70 dark:text-neutral-100"
-                    >
-                      <span>{project.links.repo.label}</span>
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              )}
-            </RevealBlock>
-          </div>
-        </header>
+            {primaryUrl && (
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={primaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-950 transition-colors hover:bg-neutral-200 dark:border-white/15 dark:bg-white/[0.06] dark:text-neutral-100 dark:hover:bg-white/[0.12]"
+                >
+                  <span>{primaryLabel}</span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
 
-        <RevealBlock immediate delay={0.18} className="mb-10">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-black/10 bg-neutral-100 dark:border-white/10 dark:bg-neutral-900">
-            {project.cover.ready && project.cover.videoSrc ? (
-              <video
-                src={project.cover.videoSrc}
-                poster={project.cover.src}
-                aria-label={project.cover.alt}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                className="h-full w-full object-cover"
-              />
-            ) : project.cover.ready ? (
-              <Image
-                src={project.cover.src}
-                alt={project.cover.alt}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 720px"
-                className="object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full flex-col justify-between p-6 font-mono text-xs text-neutral-500">
-                <div className="flex items-center justify-between tabular-nums">
-                  <span>
-                    {project.index} / {project.title}
-                  </span>
-                  <span>16:10 Frame</span>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-neutral-900 dark:text-neutral-100">
-                    Preview asset pending
-                  </p>
-                  <p className="truncate">{project.cover.src}</p>
-                </div>
+                {hasSecondaryGithub && project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 px-4 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/[0.06]"
+                  >
+                    <span>Source code</span>
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             )}
-          </div>
-        </RevealBlock>
+          </header>
+        </BlurFade>
 
-        <RevealBlock className="mb-12">
-          <div className="grid grid-cols-1 divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {project.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="px-0 py-5 sm:px-5 sm:first:pl-0"
-              >
-                <p className="font-mono text-2xl font-medium tracking-tight text-neutral-900 tabular-nums dark:text-neutral-100">
-                  {metric.value}
-                </p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-                  {metric.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </RevealBlock>
-
-        <section aria-label="Case study details" className="space-y-12 pb-14">
-          <RevealBlock>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
-              <div className="sm:col-span-4">
-                <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-                  01 / Problem
-                </h2>
-              </div>
-              <div className="sm:col-span-8">
-                <p className="text-sm leading-relaxed text-neutral-800 dark:text-neutral-200 sm:text-base">
-                  {project.problem}
-                </p>
-              </div>
+        <BlurFade delay={0.16}>
+          <figure className="mt-10">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-neutral-200/80 bg-neutral-100 dark:border-white/[0.08] dark:bg-neutral-900">
+              {project.previewVideo ? (
+                <video
+                  src={project.previewVideo}
+                  poster={project.coverImage}
+                  aria-label={project.coverAlt}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
+              ) : project.coverImage ? (
+                <Image
+                  src={project.coverImage}
+                  alt={project.coverAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 720px"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-neutral-100 via-neutral-50 to-neutral-200/70 p-6 sm:p-8 dark:from-neutral-900 dark:via-[#111111] dark:to-neutral-950">
+                  <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+                    {project.categoryLabel}
+                  </span>
+                  <span className="font-serif-display text-3xl font-normal not-italic tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-4xl">
+                    {project.title}
+                  </span>
+                </div>
+              )}
             </div>
-          </RevealBlock>
+            {project.coverCaption && (
+              <figcaption className="mt-2.5 text-xs text-neutral-500 dark:text-neutral-400">
+                {project.coverCaption}
+              </figcaption>
+            )}
+          </figure>
+        </BlurFade>
 
-          <Divider />
-
-          <RevealBlock>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
-              <div className="sm:col-span-4">
-                <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-                  02 / Architecture
+        <div className="mt-14 space-y-14">
+          {project.sections.map((section) => (
+            <BlurFade key={section.heading} inView delay={0.08}>
+              <section>
+                <h2 className="text-xl font-medium tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-2xl">
+                  {section.heading}
                 </h2>
-              </div>
-              <div className="sm:col-span-8">
-                <p className="text-sm leading-relaxed text-neutral-800 dark:text-neutral-200 sm:text-base">
-                  {project.architecture}
+                <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-neutral-700 dark:text-neutral-300">
+                  {section.body}
                 </p>
-              </div>
-            </div>
-          </RevealBlock>
 
-          <Divider />
+                {section.media && (
+                  <figure className="mt-6">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-neutral-200/80 bg-neutral-100 dark:border-white/[0.08] dark:bg-neutral-900">
+                      {isVideoAsset(section.media) ? (
+                        <video
+                          src={section.media}
+                          aria-label={section.caption ?? section.heading}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          preload="metadata"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <Image
+                          src={section.media}
+                          alt={section.caption ?? section.heading}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 720px"
+                          className="object-cover"
+                        />
+                      )}
+                    </div>
+                    {section.caption && (
+                      <figcaption className="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
+                        {section.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
+              </section>
+            </BlurFade>
+          ))}
+        </div>
 
-          <RevealBlock>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
-              <div className="sm:col-span-4">
-                <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-                  03 / Key Challenges
-                </h2>
-              </div>
-              <div className="sm:col-span-8">
-                <ol className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
-                  {project.challenges.map((challenge, index) => (
-                    <li
-                      key={challenge}
-                      className="flex items-start gap-3 py-3.5 text-sm leading-relaxed text-neutral-800 dark:text-neutral-200"
-                    >
-                      <span className="pt-0.5 font-mono text-xs text-neutral-500 tabular-nums">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span>{challenge}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </RevealBlock>
-
-          <Divider />
-
-          <RevealBlock>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
-              <div className="sm:col-span-4">
-                <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-                  04 / Outcome
-                </h2>
-              </div>
-              <div className="sm:col-span-8">
-                <p className="text-sm leading-relaxed text-neutral-800 dark:text-neutral-200 sm:text-base">
-                  {project.outcome}
-                </p>
-              </div>
-            </div>
-          </RevealBlock>
-        </section>
+        <div className="mt-14 border-t border-dashed border-neutral-200 pt-6 dark:border-neutral-800">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400">
+            <span className="font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+              Stack
+            </span>{" "}
+            &mdash; {project.stack.join(" · ")}
+          </p>
+        </div>
 
         <nav
           aria-label="Next project"
-          className="border-t border-black/10 pt-10 dark:border-white/10"
+          className="mt-10 border-t border-dashed border-neutral-200 pt-8 dark:border-neutral-800"
         >
-          <p className="mb-3 font-mono text-xs uppercase tracking-widest text-neutral-500">
-            Next Project
+          <p className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+            Next case study
           </p>
           <Link
             href={`/work/${nextProject.slug}`}
-            className="group flex flex-col justify-between gap-4 rounded-lg border border-black/10 bg-neutral-50 p-5 transition-colors hover:border-black/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:border-white/20 sm:flex-row sm:items-center sm:p-6"
+            className="group mt-2 flex items-baseline justify-between gap-4"
           >
-            <div className="space-y-1">
-              <span className="block font-mono text-[11px] text-neutral-500 tabular-nums">
-                {nextProject.index} / {nextProject.role}
-              </span>
-              <h3 className="text-xl font-semibold tracking-tight text-neutral-900 transition-opacity group-hover:opacity-75 dark:text-neutral-100">
+            <div>
+              <h3 className="font-serif-display text-2xl font-normal not-italic tracking-tight text-neutral-950 transition-opacity group-hover:opacity-75 dark:text-neutral-50">
                 {nextProject.title}
               </h3>
-              <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
                 {nextProject.tagline}
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-neutral-900 dark:text-neutral-100">
-              <span>View</span>
+            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-neutral-600 transition-colors group-hover:text-neutral-950 dark:text-neutral-400 dark:group-hover:text-neutral-100">
+              <span>Read</span>
               <ArrowRight
-                className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </span>
