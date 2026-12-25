@@ -1,13 +1,3 @@
-export interface ProjectMetric {
-  label: string;
-  value: string;
-}
-
-export interface ProjectLink {
-  label: string;
-  href: string;
-}
-
 export interface ProjectStorySection {
   heading: string;
   body: string;
@@ -17,7 +7,6 @@ export interface ProjectStorySection {
 
 export interface Project {
   slug: string;
-  index: string;
   title: string;
   tagline: string;
   summary: string;
@@ -25,7 +14,6 @@ export interface Project {
   role: string;
   categoryLabel: string;
   stack: readonly string[];
-  featured: boolean;
   /** Only set when an actual file exists under public/media/. */
   previewVideo?: string;
   /** Only set when an actual file exists under public/media/. */
@@ -35,14 +23,12 @@ export interface Project {
   ctaLabel?: string;
   liveUrl?: string;
   githubUrl?: string;
-  metrics: readonly ProjectMetric[];
   sections: readonly ProjectStorySection[];
 }
 
 export const PROJECTS: readonly Project[] = [
   {
     slug: "smilo",
-    index: "01",
     title: "Smilo",
     tagline:
       "Real-time facial emotion detection with quantized ONNX inference.",
@@ -52,16 +38,10 @@ export const PROJECTS: readonly Project[] = [
     role: "Creator & ML Engineer",
     categoryLabel: "ML & Computer Vision · 2026",
     stack: ["Python", "PyTorch", "OpenCV", "ONNX", "Gradio"],
-    featured: true,
     coverAlt:
       "Smilo real-time facial emotion detection interface and latency readout",
     ctaLabel: "View on GitHub",
     githubUrl: "https://github.com/TejeshNaiduKona/Smilo",
-    metrics: [
-      { label: "Model Footprint", value: "~4x smaller" },
-      { label: "CPU Latency", value: "< 50ms" },
-      { label: "Training Corpus", value: "35K+ imgs" },
-    ],
     sections: [
       {
         heading: "The Problem",
@@ -83,7 +63,6 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "documind",
-    index: "02",
     title: "DocuMind",
     tagline:
       "Citation-backed Document QA with cross-encoder reranking and streaming RAG.",
@@ -93,13 +72,7 @@ export const PROJECTS: readonly Project[] = [
     role: "AI & Backend Engineer",
     categoryLabel: "AI & Backend · 2025",
     stack: ["Python", "FastAPI", "LangChain", "ChromaDB", "Docker"],
-    featured: true,
     coverAlt: "DocuMind document ingestion and citation-backed QA interface",
-    metrics: [
-      { label: "Retrieval Precision", value: "+30%" },
-      { label: "End-to-End Latency", value: "< 3s" },
-      { label: "Model", value: "LLaMA 3 8B" },
-    ],
     sections: [
       {
         heading: "The Problem",
@@ -121,7 +94,6 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "visual-search-edge-cv",
-    index: "03",
     title: "Visual Search & Edge CV",
     tagline:
       "FAISS similarity retrieval, SSD MobileNet V2 detection, and LoRA/PEFT adaptation.",
@@ -131,14 +103,8 @@ export const PROJECTS: readonly Project[] = [
     role: "AI/ML Intern — EduSkills",
     categoryLabel: "Edge AI & Retrieval · 2025",
     stack: ["Python", "PyTorch", "FAISS", "MobileNet V2", "LoRA / PEFT"],
-    featured: true,
     coverAlt:
       "FAISS visual search latency benchmark and SSD MobileNet V2 detection pipeline",
-    metrics: [
-      { label: "Retrieval Latency", value: "-60%" },
-      { label: "Detection mAP", value: "85%+" },
-      { label: "Adaptation", value: "LoRA / PEFT" },
-    ],
     sections: [
       {
         heading: "The Problem",
@@ -160,7 +126,6 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "digital-notice-board",
-    index: "04",
     title: "Digital Notice Board",
     tagline:
       "Role-based full-stack announcement platform with JWT access control.",
@@ -170,13 +135,7 @@ export const PROJECTS: readonly Project[] = [
     role: "Full-Stack Engineer",
     categoryLabel: "Full-Stack Web · 2025",
     stack: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
-    featured: true,
     coverAlt: "Digital Notice Board role-based management and feed view",
-    metrics: [
-      { label: "Authorization", value: "JWT + RBAC" },
-      { label: "Architecture", value: "REST API" },
-      { label: "Client", value: "Responsive" },
-    ],
     sections: [
       {
         heading: "The Problem",
@@ -200,8 +159,4 @@ export const PROJECTS: readonly Project[] = [
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug);
-}
-
-export function getFeaturedProjects(): readonly Project[] {
-  return PROJECTS.filter((project) => project.featured);
 }

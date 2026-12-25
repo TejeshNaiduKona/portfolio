@@ -12,18 +12,14 @@ import {
 } from "motion/react";
 import { useLenis } from "lenis/react";
 import { EASE_SWISS } from "@/lib/motion";
-
-const DEFAULT_SECTIONS = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
-] as const;
-
-type SectionId = (typeof DEFAULT_SECTIONS)[number]["id"];
+import {
+  HOME_SECTIONS,
+  computeActiveHomeSection,
+  type HomeSectionId,
+} from "@/lib/scrollSpy";
 
 interface SectionMetric {
-  id: SectionId;
+  id: HomeSectionId;
   label: string;
   offsetTop: number;
   triggerProgress: number;
@@ -56,35 +52,6 @@ function hasMeasurementsChanged(
   );
 }
 
-function computeActiveSection(
-  latestY: number,
-  docHeight: number,
-  winHeight: number,
-  sections: readonly SectionMetric[]
-): SectionId {
-  const maxScroll = docHeight - winHeight;
-
-  if (latestY <= 20 || maxScroll <= 0) {
-    return sections[0].id;
-  }
-
-  if (latestY > 20 && latestY >= maxScroll - 24) {
-    return sections[sections.length - 1].id;
-  }
-
-  const progress = clamp01(latestY / maxScroll);
-  const probeY = latestY + 120 + progress * Math.max(0, winHeight - 220);
-
-  let current: SectionId = sections[0].id;
-  for (const section of sections) {
-    if (probeY >= section.offsetTop) {
-      current = section.id;
-    }
-  }
-
-  return current;
-}
-
 /**
  * Right-edge section-synced scroll rail with guarded ResizeObserver ticks,
  * progressive viewport probe, GPU-composited pill thumb, and Caveat label.
@@ -105,18 +72,18 @@ export function ScrollRail() {
   const initialMeasurements: RailMeasurements = {
     docHeight: 1000,
     winHeight: 800,
-    sections: DEFAULT_SECTIONS.map((section, idx) => ({
+    sections: HOME_SECTIONS.map((section, idx) => ({
       id: section.id,
       label: section.label,
       offsetTop: 0,
-      triggerProgress: idx / Math.max(1, DEFAULT_SECTIONS.length - 1),
+      triggerProgress: idx / Math.max(1, HOME_SECTIONS.length - 1),
     })),
   };
 
   const [measurements, setMeasurements] =
     useState<RailMeasurements>(initialMeasurements);
   const measurementsRef = useRef<RailMeasurements>(initialMeasurements);
-  const [activeId, setActiveId] = useState<SectionId>("about");
+  const [activeId, setActiveId] = useState<HomeSectionId>("about");
 
   const updateActiveSection = useCallback(
     (latestY?: number) => {
@@ -127,7 +94,7 @@ export function ScrollRail() {
         springY.jump(0);
       }
 
-      const nextActive = computeActiveSection(y, docHeight, winHeight, sections);
+      const nextActive = computeActiveHomeSection(y, docHeight, winHeight, sections);
       setActiveId((prev) => (prev === nextActive ? prev : nextActive));
     },
     [springY]
@@ -143,7 +110,7 @@ export function ScrollRail() {
       const winHeight = window.innerHeight;
       const denominator = Math.max(1, docHeight - 220);
 
-      const nextSections: SectionMetric[] = DEFAULT_SECTIONS.map(
+      const nextSections: SectionMetric[] = HOME_SECTIONS.map(
         (section, idx) => {
           const element = document.getElementById(section.id);
           const offsetTop = element ? element.offsetTop : 0;
@@ -193,7 +160,7 @@ export function ScrollRail() {
     measurements.sections.find((section) => section.id === activeId) ??
     measurements.sections[0];
 
-  const handleJump = (id: SectionId) => {
+  const handleJump = (id: HomeSectionId) => {
     const hash = `#${id}`;
     if (lenis) {
       lenis.scrollTo(id === "about" ? 0 : hash, {

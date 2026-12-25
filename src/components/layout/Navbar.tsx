@@ -14,6 +14,10 @@ import { useLenis } from "lenis/react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { EASE_SWISS } from "@/lib/motion";
+import {
+  getActiveHomeSectionFromDom,
+  type HomeSectionId,
+} from "@/lib/scrollSpy";
 import { LetterSwap } from "@/components/motion/LetterSwap";
 import { BrandWordmark } from "@/components/motion/BrandWordmark";
 import { useThemeWipe } from "@/hooks/useThemeWipe";
@@ -32,9 +36,6 @@ const NAV_LINKS = [
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ] as const;
-
-const HOME_SECTION_IDS = ["about", "projects", "experience", "contact"] as const;
-type HomeSectionId = (typeof HOME_SECTION_IDS)[number];
 
 const emptySubscribe = () => () => { };
 
@@ -115,63 +116,34 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   useEffect(() => {
-    const onScroll = () => {
+    const syncScrollState = () => {
       const scrolled = window.scrollY > 16;
       setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+
+      if (pathname === "/") {
+        const current = getActiveHomeSectionFromDom();
+        setActiveHomeSection((prev) => (prev === current ? prev : current));
+      }
     };
 
-    const rafId = window.requestAnimationFrame(onScroll);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const rafId = window.requestAnimationFrame(syncScrollState);
+    window.addEventListener("scroll", syncScrollState, { passive: true });
+    if (pathname === "/") {
+      window.addEventListener("resize", syncScrollState, { passive: true });
+    }
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", syncScrollState);
+      if (pathname === "/") {
+        window.removeEventListener("resize", syncScrollState);
+      }
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     toggleThemeRef.current = toggleThemeWithWipe;
   }, [toggleThemeWithWipe]);
-
-  useEffect(() => {
-    if (pathname !== "/") return;
-
-    const updateActiveSection = () => {
-      const scrollY = window.scrollY;
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-      let current: HomeSectionId = "about";
-      if (scrollY <= 20 || maxScroll <= 0) {
-        current = "about";
-      } else if (scrollY > 20 && scrollY >= maxScroll - 24) {
-        current = "contact";
-      } else {
-        const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
-        const probeY =
-          scrollY + 120 + progress * Math.max(0, window.innerHeight - 220);
-
-        for (const id of HOME_SECTION_IDS) {
-          const el = document.getElementById(id);
-          if (el && probeY >= el.offsetTop) {
-            current = id;
-          }
-        }
-      }
-
-      setActiveHomeSection((prev) => (prev === current ? prev : current));
-    };
-
-    const rafId = window.requestAnimationFrame(updateActiveSection);
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    window.addEventListener("resize", updateActiveSection, { passive: true });
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("resize", updateActiveSection);
-    };
-  }, [pathname]);
 
   const isMac = mounted
     ? /Mac|iPhone|iPad|iPod/i.test(navigator.platform)
