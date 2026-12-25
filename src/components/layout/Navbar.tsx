@@ -91,18 +91,19 @@ export function Navbar() {
 
     const updateActiveSection = () => {
       const scrollY = window.scrollY;
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
-      const probeY =
-        scrollY + 120 + progress * Math.max(0, window.innerHeight - 220);
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
 
       let current: HomeSectionId = "about";
-      if (scrollY >= maxScroll - 16) {
+      if (scrollY <= 20 || maxScroll <= 0) {
+        current = "about";
+      } else if (scrollY > 20 && scrollY >= maxScroll - 24) {
         current = "contact";
       } else {
+        const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+        const probeY =
+          scrollY + 120 + progress * Math.max(0, window.innerHeight - 220);
+
         for (const id of HOME_SECTION_IDS) {
           const el = document.getElementById(id);
           if (el && probeY >= el.offsetTop) {

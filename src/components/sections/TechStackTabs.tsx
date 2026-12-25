@@ -25,41 +25,50 @@ export function TechStackTabs({ categories, items }: TechStackTabsProps) {
 
   return (
     <div>
-      <div
-        role="tablist"
-        aria-label="Filter tech stack by category"
-        className="relative isolate mt-5 mb-6 flex flex-wrap items-center gap-1.5"
-      >
-        {categories.map((category) => {
-          const isActive = category === activeCategory;
-          return (
-            <button
-              key={category}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveCategory(category)}
-              className={`relative rounded-md px-3 py-1.5 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
-                isActive
-                  ? "text-neutral-950 dark:text-neutral-50"
-                  : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="stack-active-tab"
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 420, damping: 32 }
-                  }
-                  className="pointer-events-none absolute inset-0 z-0 rounded-md border border-neutral-200/90 bg-neutral-100 dark:border-neutral-700/80 dark:bg-neutral-800"
-                />
-              )}
-              <span className="relative z-10">{category}</span>
-            </button>
-          );
-        })}
+      <div className="-mx-5 mb-6 mt-5 overflow-x-auto overflow-y-hidden px-5 sm:mx-0 sm:px-0 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          role="tablist"
+          aria-label="Filter tech stack by category"
+          className="relative isolate inline-flex flex-nowrap items-center gap-1.5 py-0.5 sm:gap-2"
+        >
+          {categories.map((category) => {
+            const isActive = category === activeCategory;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={(e) => {
+                  setActiveCategory(category);
+                  e.currentTarget.scrollIntoView({
+                    behavior: shouldReduceMotion ? "auto" : "smooth",
+                    inline: "center",
+                    block: "nearest",
+                  });
+                }}
+                className={`relative shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
+                  isActive
+                    ? "text-neutral-950 dark:text-neutral-50"
+                    : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="stack-active-tab"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 420, damping: 32 }
+                    }
+                    className="pointer-events-none absolute inset-0 z-0 rounded-md border border-neutral-200/90 bg-neutral-100 dark:border-neutral-700/80 dark:bg-neutral-800"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <AnimatePresence mode="wait" initial={false}>

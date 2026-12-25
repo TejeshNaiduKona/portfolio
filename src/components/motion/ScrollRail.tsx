@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -56,6 +56,35 @@ function hasMeasurementsChanged(
   );
 }
 
+function computeActiveSection(
+  latestY: number,
+  docHeight: number,
+  winHeight: number,
+  sections: readonly SectionMetric[]
+): SectionId {
+  const maxScroll = docHeight - winHeight;
+
+  if (latestY <= 20 || maxScroll <= 0) {
+    return sections[0].id;
+  }
+
+  if (latestY > 20 && latestY >= maxScroll - 24) {
+    return sections[sections.length - 1].id;
+  }
+
+  const progress = clamp01(latestY / maxScroll);
+  const probeY = latestY + 120 + progress * Math.max(0, winHeight - 220);
+
+  let current: SectionId = sections[0].id;
+  for (const section of sections) {
+    if (probeY >= section.offsetTop) {
+      current = section.id;
+    }
+  }
+
+  return current;
+}
+
 /**
  * Right-edge section-synced scroll rail with guarded ResizeObserver ticks,
  * progressive viewport probe, GPU-composited pill thumb, and Caveat label.
@@ -89,7 +118,26 @@ export function ScrollRail() {
   const measurementsRef = useRef<RailMeasurements>(initialMeasurements);
   const [activeId, setActiveId] = useState<SectionId>("about");
 
+  const updateActiveSection = useCallback(
+    (latestY?: number) => {
+      const y = latestY ?? window.scrollY;
+      const { docHeight, winHeight, sections } = measurementsRef.current;
+
+      if (y === 0) {
+        springY.jump(0);
+      }
+
+      const nextActive = computeActiveSection(y, docHeight, winHeight, sections);
+      setActiveId((prev) => (prev === nextActive ? prev : nextActive));
+    },
+    [springY]
+  );
+
   useEffect(() => {
+    if (window.scrollY === 0) {
+      springY.jump(0);
+    }
+
     const measureSections = () => {
       const docHeight = document.documentElement.scrollHeight;
       const winHeight = window.innerHeight;
@@ -121,6 +169,8 @@ export function ScrollRail() {
         measurementsRef.current = next;
         setMeasurements(next);
       }
+
+      updateActiveSection();
     };
 
     const rafId = window.requestAnimationFrame(measureSections);
@@ -133,31 +183,10 @@ export function ScrollRail() {
       resizeObserver.disconnect();
       window.removeEventListener("resize", measureSections);
     };
-  }, []);
+  }, [springY, updateActiveSection]);
 
   useMotionValueEvent(scrollY, "change", (latestY) => {
-    const { docHeight, winHeight, sections } = measurementsRef.current;
-    const maxScroll = Math.max(1, docHeight - winHeight);
-
-    let current: SectionId = sections[0].id;
-
-    if (latestY >= maxScroll - 16) {
-      current = sections[sections.length - 1].id;
-    } else {
-      const progress = clamp01(latestY / maxScroll);
-      const probeY =
-        latestY + 120 + progress * Math.max(0, winHeight - 220);
-
-      for (const section of sections) {
-        if (probeY >= section.offsetTop) {
-          current = section.id;
-        }
-      }
-    }
-
-    if (current !== activeId) {
-      setActiveId(current);
-    }
+    updateActiveSection(latestY);
   });
 
   const activeMetric =

@@ -11,22 +11,32 @@ interface SocialLinksProps {
 export function SocialLinks({ variant = "hero" }: SocialLinksProps) {
   const isHero = variant === "hero";
 
+  const containerClasses = isHero
+    ? "flex items-center gap-0.5 min-[390px]:gap-1.5 sm:gap-3"
+    : "flex flex-wrap items-center justify-center gap-1";
+
   const tileClasses = isHero
-    ? "inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg text-neutral-600 transition-colors duration-200 hover:bg-neutral-900/[0.07] hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/[0.11] dark:hover:text-neutral-100"
+    ? "inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg text-neutral-600 transition-colors duration-200 hover:bg-neutral-900/[0.07] hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/[0.11] dark:hover:text-neutral-100"
     : "inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 transition-colors duration-200 hover:bg-neutral-900/[0.08] hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-white/[0.12] dark:hover:text-neutral-50";
 
-  const iconClasses = isHero ? "h-4 w-4 sm:h-[18px] sm:w-[18px]" : "h-4 w-4";
+  const iconClasses = isHero
+    ? "h-[19px] w-[19px] sm:h-[21px] sm:w-[21px]"
+    : "h-4 w-4";
 
   const dividerClasses = isHero
-    ? "mx-1 h-4 w-px shrink-0 bg-neutral-200 dark:bg-neutral-800 sm:mx-1.5"
+    ? "mx-0.5 h-4 w-px shrink-0 bg-neutral-200 dark:bg-neutral-800 min-[390px]:mx-0 sm:h-5"
     : "mx-1 h-4 w-px shrink-0 bg-neutral-300/80 dark:bg-neutral-700/80";
 
   const resumeClasses = isHero
-    ? "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 text-[13px] font-medium text-neutral-600 transition-colors duration-200 hover:bg-neutral-900/[0.07] hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/[0.11] dark:hover:text-neutral-100 sm:h-10 sm:gap-2 sm:px-3 sm:text-sm"
+    ? "inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-0.5 text-[14.5px] font-medium text-neutral-600 transition-colors duration-200 hover:bg-neutral-900/[0.07] hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/[0.11] dark:hover:text-neutral-100 sm:h-9 sm:gap-2 sm:px-2.5 sm:text-[15.5px]"
     : "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-xs font-medium text-neutral-600 transition-colors duration-200 hover:bg-neutral-900/[0.08] hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-white/[0.12] dark:hover:text-neutral-50";
 
+  const resumeIconClasses = isHero
+    ? "h-[18px] w-[18px] sm:h-[20px] sm:w-[20px]"
+    : "h-4 w-4";
+
   return (
-    <div className="flex items-center gap-0.5 sm:gap-1">
+    <div className={containerClasses}>
       <a
         href="mailto:ktejeshnaidu@gmail.com"
         aria-label="Email Kona Tejesh Naidu"
@@ -102,7 +112,7 @@ export function SocialLinks({ variant = "hero" }: SocialLinksProps) {
         rel="noopener noreferrer"
         className={resumeClasses}
       >
-        <FileText className={iconClasses} aria-hidden="true" />
+        <FileText className={resumeIconClasses} aria-hidden="true" />
         <span>Resume</span>
       </a>
     </div>

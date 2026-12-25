@@ -42,7 +42,7 @@ const FESTIVE_LIGHT_CLASSES = [
  */
 export function Footer() {
   return (
-    <footer className="relative mt-3 w-full overflow-hidden border-t border-dashed border-neutral-200 pb-10 pt-8 dark:border-neutral-800 sm:pb-12 sm:pt-9">
+    <footer className="relative mt-3 w-full overflow-hidden border-t border-dashed border-neutral-200 dark:border-neutral-800">
       <AtmosphericGlow position="bottom" />
 
       {CHRISTMAS_THEME && (
@@ -95,18 +95,16 @@ export function Footer() {
         </>
       )}
 
-      <div className="relative z-10 mx-auto w-full max-w-3xl px-5 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="text-xs text-neutral-600 dark:text-neutral-300">
-            Built by{" "}
-            <span className="font-medium text-neutral-950 dark:text-neutral-50">
-              Kona Tejesh Naidu
-            </span>{" "}
-            &middot; &copy; 2026
-          </p>
+      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center justify-center gap-4 px-5 py-8 text-center sm:px-6">
+        <SocialLinks variant="footer" />
 
-          <SocialLinks variant="footer" />
-        </div>
+        <p className="text-xs text-neutral-600 dark:text-neutral-300">
+          Built by{" "}
+          <span className="font-medium text-neutral-950 dark:text-neutral-100">
+            Tejesh Naidu Kona
+          </span>{" "}
+          &middot; &copy; 2026
+        </p>
       </div>
     </footer>
   );

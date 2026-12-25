@@ -26,21 +26,40 @@ function getReducedMotionServerSnapshot() {
 }
 
 /**
- * Syncs Lenis document height via ResizeObserver and resets scroll to top on
- * route pathname changes without a URL hash target.
+ * Disables native scroll restoration, snaps immediately to top on initial load
+ * and pathname changes without a hash, and keeps Lenis synced on body resize.
  */
 function LenisRouteAndResizeSync() {
   const pathname = usePathname();
   const lenis = useLenis();
-  const prevPathnameRef = useRef(pathname);
+  const nativeSnappedPathRef = useRef<string | null>(null);
+  const lenisSnappedPathRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (prevPathnameRef.current === pathname) return;
-    prevPathnameRef.current = pathname;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+  }, []);
 
-    if (window.location.hash) return;
-    lenis?.scrollTo(0, { immediate: true });
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  useEffect(() => {
+    if (window.location.hash) {
+      nativeSnappedPathRef.current = pathname;
+      if (lenis) {
+        lenisSnappedPathRef.current = pathname;
+      }
+      return;
+    }
+
+    if (nativeSnappedPathRef.current !== pathname) {
+      nativeSnappedPathRef.current = pathname;
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+
+    if (lenis && lenisSnappedPathRef.current !== pathname) {
+      lenisSnappedPathRef.current = pathname;
+      lenis.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
   }, [pathname, lenis]);
 
   useEffect(() => {
