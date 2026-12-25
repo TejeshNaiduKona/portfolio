@@ -184,7 +184,7 @@ export function Navbar() {
     if (pathname === "/") {
       return href === `#${activeHomeSection}`;
     }
-    if (pathname === "/projects" || pathname.startsWith("/work/")) {
+    if (pathname === "/projects" || pathname.startsWith("/projects/")) {
       return href === "#projects";
     }
     return false;

@@ -10,7 +10,7 @@ interface ProjectCardProps {
 
 /**
  * Borderless media-first 16:10 gallery card linking to external project
- * live/repo URLs and `/work/[slug]` editorial case studies.
+ * live/repo URLs and `/projects/[slug]` editorial case studies.
  */
 export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   const externalUrl = project.liveUrl ?? project.githubUrl;
@@ -18,7 +18,8 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   return (
     <article className="flex flex-col">
       <Link
-        href={`/work/${project.slug}`}
+        href={`/projects/${project.slug}`}
+        scroll={true}
         className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-neutral-200/80 bg-neutral-100 dark:border-white/[0.08] dark:bg-neutral-900"
       >
         {project.previewVideo ? (
@@ -71,7 +72,8 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
             </a>
           ) : (
             <Link
-              href={`/work/${project.slug}`}
+              href={`/projects/${project.slug}`}
+              scroll={true}
               className="text-[16px] font-medium tracking-tight text-neutral-950 transition-opacity hover:opacity-75 dark:text-neutral-50"
             >
               {project.title}
@@ -79,7 +81,8 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           )}
 
           <Link
-            href={`/work/${project.slug}`}
+            href={`/projects/${project.slug}`}
+            scroll={true}
             className="group/case inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[13px] text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
           >
             <span>Case study</span>

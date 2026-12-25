@@ -76,10 +76,11 @@ export default async function ProjectCaseStudyPage({
     <div className="flex min-h-screen flex-col bg-white text-neutral-900 dark:bg-[#0A0A0A] dark:text-neutral-100">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-28 sm:px-6">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-12 pt-28 sm:px-6">
         <BlurFade delay={0.05}>
           <Link
             href="/projects"
+            scroll={true}
             className="inline-flex items-center gap-1.5 text-xs text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
@@ -227,31 +228,27 @@ export default async function ProjectCaseStudyPage({
         </div>
 
         <nav
-          aria-label="Next project"
-          className="mt-10 border-t border-dashed border-neutral-200 pt-8 dark:border-neutral-800"
+          aria-label="Project navigation"
+          className="mt-16 flex items-center justify-between gap-4 border-t border-neutral-200/80 py-8 dark:border-neutral-800/80"
         >
-          <p className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
-            Next case study
-          </p>
           <Link
-            href={`/work/${nextProject.slug}`}
-            className="group mt-2 flex items-baseline justify-between gap-4"
+            href="/projects"
+            scroll={true}
+            className="text-[15px] font-medium text-neutral-950 transition-colors hover:text-neutral-600 dark:text-neutral-50 dark:hover:text-neutral-300"
           >
-            <div>
-              <h3 className="font-serif-display text-2xl font-normal not-italic tracking-tight text-neutral-950 transition-opacity group-hover:opacity-75 dark:text-neutral-50">
-                {nextProject.title}
-              </h3>
-              <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-                {nextProject.tagline}
-              </p>
-            </div>
-            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-neutral-600 transition-colors group-hover:text-neutral-950 dark:text-neutral-400 dark:group-hover:text-neutral-100">
-              <span>Read</span>
-              <ArrowRight
-                className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </span>
+            All projects
+          </Link>
+
+          <Link
+            href={`/projects/${nextProject.slug}`}
+            scroll={true}
+            className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-neutral-950 transition-colors hover:text-neutral-600 dark:text-neutral-50 dark:hover:text-neutral-300"
+          >
+            <span>Next &middot; {nextProject.title}</span>
+            <ArrowRight
+              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
         </nav>
       </main>

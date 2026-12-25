@@ -6,7 +6,7 @@ const BASE_URL =
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectRoutes: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
-    url: `${BASE_URL}/work/${project.slug}`,
+    url: `${BASE_URL}/projects/${project.slug}`,
     lastModified: "2026-12-22",
     changeFrequency: "monthly",
     priority: 0.8,

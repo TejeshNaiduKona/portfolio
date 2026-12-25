@@ -89,7 +89,7 @@ export function CommandPalette({
       hint: project.year,
       onSelect: () => {
         onClose();
-        router.push(`/work/${project.slug}`);
+        router.push(`/projects/${project.slug}`);
       },
     }));
 

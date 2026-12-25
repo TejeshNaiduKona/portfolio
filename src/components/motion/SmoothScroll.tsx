@@ -1,8 +1,9 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { MotionConfig } from "motion/react";
-import { ReactLenis } from "lenis/react";
+import { ReactLenis, useLenis } from "lenis/react";
 
 interface SmoothScrollProps {
   children: ReactNode;
@@ -25,6 +26,27 @@ function getReducedMotionServerSnapshot() {
 }
 
 /**
+ * Resets both Lenis and native scroll positions to top whenever the route
+ * pathname changes without a URL hash target.
+ */
+function RouteScrollReset() {
+  const pathname = usePathname();
+  const lenis = useLenis();
+  const prevPathnameRef = useRef(pathname);
+
+  useEffect(() => {
+    if (prevPathnameRef.current === pathname) return;
+    prevPathnameRef.current = pathname;
+
+    if (window.location.hash) return;
+    lenis?.scrollTo(0, { immediate: true });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, lenis]);
+
+  return null;
+}
+
+/**
  * Client-side smooth scroll and motion configuration boundary.
  * Respects `prefers-reduced-motion: reduce` for both Lenis and Motion.
  */
@@ -36,7 +58,12 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
   );
 
   if (prefersReducedMotion) {
-    return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+    return (
+      <MotionConfig reducedMotion="user">
+        <RouteScrollReset />
+        {children}
+      </MotionConfig>
+    );
   }
 
   return (
@@ -50,6 +77,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
           smoothWheel: true,
         }}
       >
+        <RouteScrollReset />
         {children}
       </ReactLenis>
     </MotionConfig>
