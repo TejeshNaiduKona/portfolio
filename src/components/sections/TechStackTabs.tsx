@@ -108,17 +108,9 @@ export function TechStackTabs({ categories, items }: TechStackTabsProps) {
             >
               <TechIcon
                 iconKey={item.iconKey}
-                className="text-neutral-500 transition-colors duration-200 group-hover:text-neutral-950 dark:text-neutral-500 dark:group-hover:text-neutral-50"
+                className="text-neutral-500 dark:text-neutral-500"
               />
-              <span
-                className={
-                  item.primary
-                    ? "underline decoration-neutral-300 underline-offset-4 transition-colors duration-200 group-hover:decoration-neutral-900 dark:decoration-neutral-700 dark:group-hover:decoration-neutral-100"
-                    : undefined
-                }
-              >
-                {item.name}
-              </span>
+              <span>{item.name}</span>
             </motion.span>
           ))}
         </motion.div>

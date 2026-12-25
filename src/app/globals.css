@@ -203,3 +203,194 @@
     animation: none;
   }
 }
+
+.tech-icon {
+  transition: color 200ms ease;
+}
+
+.tech-icon .tech-part-1,
+.tech-icon .tech-part-2,
+.tech-icon .tech-part-3 {
+  fill: currentColor;
+  transition: fill 200ms ease;
+}
+
+.group:hover .tech-icon[data-tech="python"] .tech-part-1 {
+  fill: #3776ab;
+}
+
+.group:hover .tech-icon[data-tech="python"] .tech-part-2 {
+  fill: #e5b822;
+}
+
+.dark .group:hover .tech-icon[data-tech="python"] .tech-part-2 {
+  fill: #ffd43b;
+}
+
+.group:hover .tech-icon[data-tech="typescript"] {
+  color: #3178c6;
+}
+
+.group:hover .tech-icon[data-tech="dart"] {
+  color: #0175c2;
+}
+
+.dark .group:hover .tech-icon[data-tech="dart"] {
+  color: #29b6f6;
+}
+
+.group:hover .tech-icon[data-tech="javascript"] {
+  color: #e5c700;
+}
+
+.dark .group:hover .tech-icon[data-tech="javascript"] {
+  color: #f7df1e;
+}
+
+.group:hover .tech-icon[data-tech="sql"] {
+  color: #336791;
+}
+
+.dark .group:hover .tech-icon[data-tech="sql"] {
+  color: #5ba4cf;
+}
+
+.group:hover .tech-icon[data-tech="pytorch"] {
+  color: #ee4c2c;
+}
+
+.group:hover .tech-icon[data-tech="huggingface"] {
+  color: #f59e0b;
+}
+
+.dark .group:hover .tech-icon[data-tech="huggingface"] {
+  color: #ffd21e;
+}
+
+.group:hover .tech-icon[data-tech="onnx"] {
+  color: #005ced;
+}
+
+.dark .group:hover .tech-icon[data-tech="onnx"] {
+  color: #3b82f6;
+}
+
+.group:hover .tech-icon[data-tech="litert"] {
+  color: #ff6f00;
+}
+
+.group:hover .tech-icon[data-tech="ollama"] {
+  color: #0a0a0a;
+}
+
+.dark .group:hover .tech-icon[data-tech="ollama"] {
+  color: #ffffff;
+}
+
+.group:hover .tech-icon[data-tech="agents"] {
+  color: #7c3aed;
+}
+
+.dark .group:hover .tech-icon[data-tech="agents"] {
+  color: #a78bfa;
+}
+
+.group:hover .tech-icon[data-tech="opencv"] .tech-part-1 {
+  fill: #ee3b33;
+}
+
+.group:hover .tech-icon[data-tech="opencv"] .tech-part-2 {
+  fill: #22c55e;
+}
+
+.group:hover .tech-icon[data-tech="opencv"] .tech-part-3 {
+  fill: #2563eb;
+}
+
+.dark .group:hover .tech-icon[data-tech="opencv"] .tech-part-3 {
+  fill: #3b82f6;
+}
+
+.group:hover .tech-icon[data-tech="flutter"] .tech-part-1 {
+  fill: #45d1fd;
+}
+
+.group:hover .tech-icon[data-tech="flutter"] .tech-part-2 {
+  fill: #02569b;
+}
+
+.dark .group:hover .tech-icon[data-tech="flutter"] .tech-part-2 {
+  fill: #027dfd;
+}
+
+.group:hover .tech-icon[data-tech="nextjs"] {
+  color: #000000;
+}
+
+.dark .group:hover .tech-icon[data-tech="nextjs"] {
+  color: #ffffff;
+}
+
+.group:hover .tech-icon[data-tech="react"] {
+  color: #087ea4;
+}
+
+.dark .group:hover .tech-icon[data-tech="react"] {
+  color: #61dafb;
+}
+
+.group:hover .tech-icon[data-tech="tailwind"] {
+  color: #06b6d4;
+}
+
+.dark .group:hover .tech-icon[data-tech="tailwind"] {
+  color: #38bdf8;
+}
+
+.group:hover .tech-icon[data-tech="fastapi"] {
+  color: #009688;
+}
+
+.dark .group:hover .tech-icon[data-tech="fastapi"] {
+  color: #14b8a6;
+}
+
+.group:hover .tech-icon[data-tech="nodejs"] {
+  color: #3c873a;
+}
+
+.dark .group:hover .tech-icon[data-tech="nodejs"] {
+  color: #5fa04e;
+}
+
+.group:hover .tech-icon[data-tech="aws"] .tech-part-1 {
+  fill: #232f3e;
+}
+
+.dark .group:hover .tech-icon[data-tech="aws"] .tech-part-1 {
+  fill: #ffffff;
+}
+
+.group:hover .tech-icon[data-tech="aws"] .tech-part-2 {
+  fill: #ff9900;
+}
+
+.group:hover .tech-icon[data-tech="docker"] {
+  color: #1d63ed;
+}
+
+.dark .group:hover .tech-icon[data-tech="docker"] {
+  color: #2496ed;
+}
+
+.group:hover .tech-icon[data-tech="git"] {
+  color: #f05032;
+}
+
+.group:hover .tech-icon[data-tech="vercel"] {
+  color: #000000;
+}
+
+.dark .group:hover .tech-icon[data-tech="vercel"] {
+  color: #ffffff;
+}
