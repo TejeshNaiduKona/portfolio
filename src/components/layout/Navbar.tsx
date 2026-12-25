@@ -36,7 +36,7 @@ const NAV_LINKS = [
 const HOME_SECTION_IDS = ["about", "projects", "experience", "contact"] as const;
 type HomeSectionId = (typeof HOME_SECTION_IDS)[number];
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 
 function useIsMounted() {
   return useSyncExternalStore(
@@ -209,11 +209,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 isolate transform-gpu border-b backdrop-blur-md backdrop-saturate-150 transition-colors duration-200 ${
-          isScrolled
-            ? "border-neutral-200/80 bg-white/75 shadow-xs dark:border-white/[0.1] dark:bg-[#0A0A0A]/75"
-            : "border-neutral-200/60 bg-white/60 dark:border-white/[0.06] dark:bg-[#0A0A0A]/60"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 isolate transform-gpu border-b backdrop-blur-md backdrop-saturate-150 transition-colors duration-200 ${isScrolled
+          ? "border-neutral-200/80 bg-white/75 shadow-xs dark:border-white/[0.1] dark:bg-[#0A0A0A]/75"
+          : "border-neutral-200/60 bg-white/60 dark:border-white/[0.06] dark:bg-[#0A0A0A]/60"
+          }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
           <BrandWordmark />
@@ -238,11 +237,10 @@ export function Navbar() {
                       navigateToSection(item.href);
                     }
                   }}
-                  className={`shrink-0 whitespace-nowrap rounded-sm text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
-                    active
-                      ? "font-medium text-neutral-950 dark:text-white"
-                      : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
-                  }`}
+                  className={`shrink-0 whitespace-nowrap rounded-sm text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${active
+                    ? "font-medium text-neutral-950 dark:text-white"
+                    : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+                    }`}
                 >
                   <LetterSwap text={item.label} />
                 </Link>
@@ -338,11 +336,10 @@ export function Navbar() {
                             setMobileMenuOpen(false);
                           }
                         }}
-                        className={`block rounded-md py-2 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
-                          active
-                            ? "font-medium text-neutral-950 dark:text-white"
-                            : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
-                        }`}
+                        className={`block rounded-md py-2 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${active
+                          ? "font-medium text-neutral-950 dark:text-white"
+                          : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+                          }`}
                       >
                         <LetterSwap text={item.label} />
                       </Link>
