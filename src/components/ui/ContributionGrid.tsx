@@ -114,11 +114,10 @@ const HeatmapCells = memo(function HeatmapCells({
   return (
     <div
       ref={scrollRef}
-      data-lenis-prevent
       onMouseLeave={() => onSelectDay(null)}
-      className="w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="w-full overflow-x-auto overflow-y-hidden md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
-      <div className="w-full min-w-[660px]">
+      <div className="w-full min-w-[660px] p-0.5 md:min-w-0">
         {/* Aligned month labels */}
         <div className="mb-1.5 grid gap-[3px]" style={gridStyle}>
           {monthLabels.map((marker) => (

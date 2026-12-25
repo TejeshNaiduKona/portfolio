@@ -63,9 +63,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${geistMono.variable} ${caveat.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} ${caveat.variable} ${newsreader.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-neutral-900 font-sans dark:bg-[#0A0A0A] dark:text-neutral-100">
+      <body className="min-h-screen flex flex-col bg-white text-neutral-900 font-sans dark:bg-[#0A0A0A] dark:text-neutral-100">
         <ThemeProvider>
           <SmoothScroll>{children}</SmoothScroll>
         </ThemeProvider>

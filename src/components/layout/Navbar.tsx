@@ -63,8 +63,24 @@ export function Navbar() {
   const [paletteMounted, setPaletteMounted] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [activeHomeSection, setActiveHomeSection] =
     useState<HomeSectionId>("about");
+
+  useEffect(() => {
+    const onScroll = () => {
+      const scrolled = window.scrollY > 16;
+      setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+    };
+
+    const rafId = window.requestAnimationFrame(onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     toggleThemeRef.current = toggleThemeWithWipe;
@@ -192,7 +208,13 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/60 backdrop-blur-md dark:border-white/10 dark:bg-[#0A0A0A]/60">
+      <header
+        className={`fixed inset-x-0 top-0 z-50 isolate transform-gpu border-b border-black/5 transition-colors duration-200 dark:border-white/10 ${
+          isScrolled
+            ? "bg-white/90 backdrop-blur-md dark:bg-[#0A0A0A]/90"
+            : "bg-white dark:bg-[#0A0A0A]"
+        }`}
+      >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
           <BrandWordmark />
 

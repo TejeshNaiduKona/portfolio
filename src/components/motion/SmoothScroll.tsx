@@ -26,10 +26,10 @@ function getReducedMotionServerSnapshot() {
 }
 
 /**
- * Resets both Lenis and native scroll positions to top whenever the route
- * pathname changes without a URL hash target.
+ * Syncs Lenis document height via ResizeObserver and resets scroll to top on
+ * route pathname changes without a URL hash target.
  */
-function RouteScrollReset() {
+function LenisRouteAndResizeSync() {
   const pathname = usePathname();
   const lenis = useLenis();
   const prevPathnameRef = useRef(pathname);
@@ -42,6 +42,17 @@ function RouteScrollReset() {
     lenis?.scrollTo(0, { immediate: true });
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname, lenis]);
+
+  useEffect(() => {
+    if (!lenis) return;
+
+    const observer = new ResizeObserver(() => {
+      lenis.resize();
+    });
+    observer.observe(document.body);
+
+    return () => observer.disconnect();
+  }, [lenis]);
 
   return null;
 }
@@ -60,7 +71,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
   if (prefersReducedMotion) {
     return (
       <MotionConfig reducedMotion="user">
-        <RouteScrollReset />
+        <LenisRouteAndResizeSync />
         {children}
       </MotionConfig>
     );
@@ -72,12 +83,13 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
         root
         options={{
           autoRaf: true,
+          autoResize: true,
           lerp: 0.08,
           duration: 1.2,
           smoothWheel: true,
         }}
       >
-        <RouteScrollReset />
+        <LenisRouteAndResizeSync />
         {children}
       </ReactLenis>
     </MotionConfig>

@@ -35,25 +35,27 @@ export function AtmosphericGlow({ position }: AtmosphericGlowProps) {
       ].join(", ");
 
   return (
-    <>
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-x-0 bottom-0 transform-gpu ${
+        isTop ? "top-16" : "top-0"
+      }`}
+    >
       {/* Light mode high-contrast frosted indigo-cobalt wave */}
       <div
-        aria-hidden="true"
         className="pointer-events-none absolute inset-0 dark:hidden"
         style={{ backgroundImage: lightBackground }}
       />
 
       {/* Dark mode deep midnight cobalt-indigo wave */}
       <div
-        aria-hidden="true"
         className="pointer-events-none absolute inset-0 hidden dark:block"
         style={{ backgroundImage: darkBackground }}
       />
 
       {/* Crisp fine-grain SVG fractalNoise dither overlay */}
       <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.34] mix-blend-soft-light dark:opacity-[0.42] dark:mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 h-full w-full transform-gpu opacity-[0.34] mix-blend-soft-light dark:opacity-[0.42] dark:mix-blend-overlay"
         xmlns="http://www.w3.org/2000/svg"
       >
         <filter id={filterId}>
@@ -75,13 +77,12 @@ export function AtmosphericGlow({ position }: AtmosphericGlowProps) {
 
       {/* Seamless fade mask into page surface */}
       <div
-        aria-hidden="true"
         className={
           isTop
-            ? "pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent via-white/75 to-white dark:via-[#0A0A0A]/75 dark:to-[#0A0A0A]"
+            ? "pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent via-white/75 to-white dark:via-[#0A0A0A]/75 dark:to-[#0A0A0A] sm:h-24"
             : "pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-t from-transparent via-white/75 to-white dark:via-[#0A0A0A]/75 dark:to-[#0A0A0A]"
         }
       />
-    </>
+    </div>
   );
 }

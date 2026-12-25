@@ -36,11 +36,17 @@
   html {
     background-color: var(--background);
     color: var(--foreground);
+    height: auto;
+  }
+
+  html.lenis {
+    scroll-behavior: auto;
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
+    height: auto;
     font-family: var(--font-sans);
     font-feature-settings: "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
