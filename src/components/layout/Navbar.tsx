@@ -57,15 +57,62 @@ export function Navbar() {
   const { resolvedTheme, toggleThemeWithWipe } = useThemeWipe();
   const mounted = useIsMounted();
 
+  const headerRef = useRef<HTMLElement>(null);
   const themeButtonRef = useRef<HTMLButtonElement>(null);
   const toggleThemeRef = useRef(toggleThemeWithWipe);
 
   const [paletteMounted, setPaletteMounted] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeHomeSection, setActiveHomeSection] =
     useState<HomeSectionId>("about");
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    if (mobileMenuOpen) {
+      setMobileMenuOpen(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const startScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      if (Math.abs(window.scrollY - startScrollY) > 12) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        headerRef.current &&
+        event.target instanceof Node &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    document.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -210,6 +257,7 @@ export function Navbar() {
   return (
     <>
       <header
+        ref={headerRef}
         className={`fixed inset-x-0 top-0 z-50 isolate transform-gpu border-b backdrop-blur-md backdrop-saturate-150 transition-colors duration-200 ${isScrolled
           ? "border-neutral-200/80 bg-white/75 shadow-xs dark:border-white/[0.1] dark:bg-[#0A0A0A]/75"
           : "border-neutral-200/60 bg-white/60 dark:border-white/[0.06] dark:bg-[#0A0A0A]/60"

@@ -55,7 +55,8 @@ const GEMMA_PATH =
  */
 export function TechIcon({ iconKey, className = "" }: TechIconProps) {
   const gemmaGradientId = useId();
-  const shared = `tech-icon h-[14px] w-[14px] shrink-0 ${className}`.trim();
+  const shared =
+    `tech-icon h-[13px] w-[13px] sm:h-[14px] sm:w-[14px] shrink-0 ${className}`.trim();
 
   if (iconKey === "sql") {
     return (
@@ -178,7 +179,7 @@ export function TechIcon({ iconKey, className = "" }: TechIconProps) {
         <path
           fill={`url(#${gemmaGradientId})`}
           d={GEMMA_PATH}
-          className="opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+          className="tech-gemma-gradient"
         />
       </svg>
     );

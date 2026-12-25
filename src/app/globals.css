@@ -221,184 +221,216 @@
   transition: fill 200ms ease;
 }
 
-.group:hover .tech-icon[data-tech="python"] .tech-part-1 {
-  fill: #3776ab;
+.tech-gemma-gradient {
+  opacity: 0;
+  transition: opacity 200ms ease;
 }
 
-.group:hover .tech-icon[data-tech="python"] .tech-part-2 {
-  fill: #e5b822;
+.tech-icon[data-tech="python"] {
+  --brand-1: #3776ab;
+  --brand-2: #e5b822;
 }
 
-.dark .group:hover .tech-icon[data-tech="python"] .tech-part-2 {
-  fill: #ffd43b;
+.dark .tech-icon[data-tech="python"] {
+  --brand-2: #ffd43b;
 }
 
-.group:hover .tech-icon[data-tech="typescript"] {
-  color: #3178c6;
+.tech-icon[data-tech="typescript"] {
+  --brand-color: #3178c6;
 }
 
-.group:hover .tech-icon[data-tech="dart"] {
-  color: #0175c2;
+.tech-icon[data-tech="dart"] {
+  --brand-color: #0175c2;
 }
 
-.dark .group:hover .tech-icon[data-tech="dart"] {
-  color: #29b6f6;
+.dark .tech-icon[data-tech="dart"] {
+  --brand-color: #29b6f6;
 }
 
-.group:hover .tech-icon[data-tech="javascript"] {
-  color: #e5c700;
+.tech-icon[data-tech="javascript"] {
+  --brand-color: #e5c700;
 }
 
-.dark .group:hover .tech-icon[data-tech="javascript"] {
-  color: #f7df1e;
+.dark .tech-icon[data-tech="javascript"] {
+  --brand-color: #f7df1e;
 }
 
-.group:hover .tech-icon[data-tech="sql"] {
-  color: #336791;
+.tech-icon[data-tech="sql"] {
+  --brand-color: #336791;
 }
 
-.dark .group:hover .tech-icon[data-tech="sql"] {
-  color: #5ba4cf;
+.dark .tech-icon[data-tech="sql"] {
+  --brand-color: #5ba4cf;
 }
 
-.group:hover .tech-icon[data-tech="pytorch"] {
-  color: #ee4c2c;
+.tech-icon[data-tech="pytorch"] {
+  --brand-color: #ee4c2c;
 }
 
-.group:hover .tech-icon[data-tech="huggingface"] {
-  color: #f59e0b;
+.tech-icon[data-tech="huggingface"] {
+  --brand-color: #f59e0b;
 }
 
-.dark .group:hover .tech-icon[data-tech="huggingface"] {
-  color: #ffd21e;
+.dark .tech-icon[data-tech="huggingface"] {
+  --brand-color: #ffd21e;
 }
 
-.group:hover .tech-icon[data-tech="onnx"] {
-  color: #005ced;
+.tech-icon[data-tech="onnx"] {
+  --brand-color: #005ced;
 }
 
-.dark .group:hover .tech-icon[data-tech="onnx"] {
-  color: #3b82f6;
+.dark .tech-icon[data-tech="onnx"] {
+  --brand-color: #3b82f6;
 }
 
-.group:hover .tech-icon[data-tech="litert"] {
-  color: #ff6f00;
+.tech-icon[data-tech="litert"] {
+  --brand-color: #ff6f00;
 }
 
-.group:hover .tech-icon[data-tech="ollama"] {
-  color: #0a0a0a;
+.tech-icon[data-tech="ollama"] {
+  --brand-color: #0a0a0a;
 }
 
-.dark .group:hover .tech-icon[data-tech="ollama"] {
-  color: #ffffff;
+.dark .tech-icon[data-tech="ollama"] {
+  --brand-color: #ffffff;
 }
 
-.group:hover .tech-icon[data-tech="agents"] {
-  color: #7c3aed;
+.tech-icon[data-tech="agents"] {
+  --brand-color: #7c3aed;
 }
 
-.dark .group:hover .tech-icon[data-tech="agents"] {
-  color: #a78bfa;
+.dark .tech-icon[data-tech="agents"] {
+  --brand-color: #a78bfa;
 }
 
-.group:hover .tech-icon[data-tech="opencv"] .tech-part-1 {
-  fill: #ee3b33;
+.tech-icon[data-tech="opencv"] {
+  --brand-1: #ee3b33;
+  --brand-2: #22c55e;
+  --brand-3: #2563eb;
 }
 
-.group:hover .tech-icon[data-tech="opencv"] .tech-part-2 {
-  fill: #22c55e;
+.dark .tech-icon[data-tech="opencv"] {
+  --brand-3: #3b82f6;
 }
 
-.group:hover .tech-icon[data-tech="opencv"] .tech-part-3 {
-  fill: #2563eb;
+.tech-icon[data-tech="flutter"] {
+  --brand-1: #45d1fd;
+  --brand-2: #02569b;
 }
 
-.dark .group:hover .tech-icon[data-tech="opencv"] .tech-part-3 {
-  fill: #3b82f6;
+.dark .tech-icon[data-tech="flutter"] {
+  --brand-2: #027dfd;
 }
 
-.group:hover .tech-icon[data-tech="flutter"] .tech-part-1 {
-  fill: #45d1fd;
+.tech-icon[data-tech="nextjs"] {
+  --brand-color: #000000;
 }
 
-.group:hover .tech-icon[data-tech="flutter"] .tech-part-2 {
-  fill: #02569b;
+.dark .tech-icon[data-tech="nextjs"] {
+  --brand-color: #ffffff;
 }
 
-.dark .group:hover .tech-icon[data-tech="flutter"] .tech-part-2 {
-  fill: #027dfd;
+.tech-icon[data-tech="react"] {
+  --brand-color: #087ea4;
 }
 
-.group:hover .tech-icon[data-tech="nextjs"] {
-  color: #000000;
+.dark .tech-icon[data-tech="react"] {
+  --brand-color: #61dafb;
 }
 
-.dark .group:hover .tech-icon[data-tech="nextjs"] {
-  color: #ffffff;
+.tech-icon[data-tech="tailwind"] {
+  --brand-color: #06b6d4;
 }
 
-.group:hover .tech-icon[data-tech="react"] {
-  color: #087ea4;
+.dark .tech-icon[data-tech="tailwind"] {
+  --brand-color: #38bdf8;
 }
 
-.dark .group:hover .tech-icon[data-tech="react"] {
-  color: #61dafb;
+.tech-icon[data-tech="fastapi"] {
+  --brand-color: #009688;
 }
 
-.group:hover .tech-icon[data-tech="tailwind"] {
-  color: #06b6d4;
+.dark .tech-icon[data-tech="fastapi"] {
+  --brand-color: #14b8a6;
 }
 
-.dark .group:hover .tech-icon[data-tech="tailwind"] {
-  color: #38bdf8;
+.tech-icon[data-tech="nodejs"] {
+  --brand-color: #3c873a;
 }
 
-.group:hover .tech-icon[data-tech="fastapi"] {
-  color: #009688;
+.dark .tech-icon[data-tech="nodejs"] {
+  --brand-color: #5fa04e;
 }
 
-.dark .group:hover .tech-icon[data-tech="fastapi"] {
-  color: #14b8a6;
+.tech-icon[data-tech="aws"] {
+  --brand-1: #232f3e;
+  --brand-2: #ff9900;
 }
 
-.group:hover .tech-icon[data-tech="nodejs"] {
-  color: #3c873a;
+.dark .tech-icon[data-tech="aws"] {
+  --brand-1: #ffffff;
 }
 
-.dark .group:hover .tech-icon[data-tech="nodejs"] {
-  color: #5fa04e;
+.tech-icon[data-tech="docker"] {
+  --brand-color: #1d63ed;
 }
 
-.group:hover .tech-icon[data-tech="aws"] .tech-part-1 {
-  fill: #232f3e;
+.dark .tech-icon[data-tech="docker"] {
+  --brand-color: #2496ed;
 }
 
-.dark .group:hover .tech-icon[data-tech="aws"] .tech-part-1 {
-  fill: #ffffff;
+.tech-icon[data-tech="git"] {
+  --brand-color: #f05032;
 }
 
-.group:hover .tech-icon[data-tech="aws"] .tech-part-2 {
-  fill: #ff9900;
+.tech-icon[data-tech="vercel"] {
+  --brand-color: #000000;
 }
 
-.group:hover .tech-icon[data-tech="docker"] {
-  color: #1d63ed;
+.dark .tech-icon[data-tech="vercel"] {
+  --brand-color: #ffffff;
 }
 
-.dark .group:hover .tech-icon[data-tech="docker"] {
-  color: #2496ed;
+.group:hover .tech-icon[data-tech] {
+  color: var(--brand-color, currentColor);
 }
 
-.group:hover .tech-icon[data-tech="git"] {
-  color: #f05032;
+.group:hover .tech-icon .tech-part-1 {
+  fill: var(--brand-1, currentColor);
 }
 
-.group:hover .tech-icon[data-tech="vercel"] {
-  color: #000000;
+.group:hover .tech-icon .tech-part-2 {
+  fill: var(--brand-2, currentColor);
 }
 
-.dark .group:hover .tech-icon[data-tech="vercel"] {
-  color: #ffffff;
+.group:hover .tech-icon .tech-part-3 {
+  fill: var(--brand-3, currentColor);
+}
+
+.group:hover .tech-gemma-gradient {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 639px) {
+  .tech-icon[data-tech] {
+    color: var(--brand-color, currentColor);
+  }
+
+  .tech-icon .tech-part-1 {
+    fill: var(--brand-1, currentColor);
+  }
+
+  .tech-icon .tech-part-2 {
+    fill: var(--brand-2, currentColor);
+  }
+
+  .tech-icon .tech-part-3 {
+    fill: var(--brand-3, currentColor);
+  }
+
+  .tech-gemma-gradient {
+    opacity: 1;
+  }
 }
 
 @keyframes footer-snowfall {

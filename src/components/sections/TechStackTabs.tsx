@@ -25,7 +25,7 @@ export function TechStackTabs({ categories, items }: TechStackTabsProps) {
 
   return (
     <div>
-      <div className="-mx-5 mb-6 mt-5 overflow-x-auto overflow-y-hidden px-5 sm:mx-0 sm:px-0 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="-mx-5 mb-4 mt-4 overflow-x-auto overflow-y-hidden px-5 sm:mx-0 sm:mb-6 sm:mt-5 sm:px-0 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div
           role="tablist"
           aria-label="Filter tech stack by category"
@@ -47,7 +47,7 @@ export function TechStackTabs({ categories, items }: TechStackTabsProps) {
                     block: "nearest",
                   });
                 }}
-                className={`relative shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 ${
+                className={`relative shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 sm:px-3 sm:py-1.5 sm:text-[14px] ${
                   isActive
                     ? "text-neutral-950 dark:text-neutral-50"
                     : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
@@ -76,7 +76,7 @@ export function TechStackTabs({ categories, items }: TechStackTabsProps) {
           key={activeCategory}
           role="tabpanel"
           aria-label={`${activeCategory} technologies`}
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap gap-1.5 sm:gap-2"
         >
           {filteredItems.map((item, index) => (
             <motion.span
@@ -113,7 +113,7 @@ export function TechStackTabs({ categories, items }: TechStackTabsProps) {
                       },
                     }
               }
-              className="group inline-flex items-center gap-2 rounded-lg border border-neutral-200/90 bg-neutral-100/60 px-3 py-1.5 text-[14px] font-medium text-neutral-700 transition-all duration-200 hover:-translate-y-[1px] hover:border-neutral-300 hover:bg-white hover:text-neutral-950 dark:border-neutral-800/90 dark:bg-neutral-900/60 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:bg-neutral-800/90 dark:hover:text-neutral-50"
+              className="group inline-flex items-center gap-1.5 rounded-md border border-neutral-200/90 bg-neutral-100/60 px-2.5 py-1 text-[13px] font-medium text-neutral-700 transition-all duration-200 hover:-translate-y-[1px] hover:border-neutral-300 hover:bg-white hover:text-neutral-950 dark:border-neutral-800/90 dark:bg-neutral-900/60 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:bg-neutral-800/90 dark:hover:text-neutral-50 sm:gap-2 sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-[14px]"
             >
               <TechIcon
                 iconKey={item.iconKey}
