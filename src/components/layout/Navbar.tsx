@@ -209,10 +209,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 isolate transform-gpu border-b border-black/5 transition-colors duration-200 dark:border-white/10 ${
+        className={`fixed inset-x-0 top-0 z-50 isolate transform-gpu border-b backdrop-blur-md backdrop-saturate-150 transition-colors duration-200 ${
           isScrolled
-            ? "bg-white/90 backdrop-blur-md dark:bg-[#0A0A0A]/90"
-            : "bg-white dark:bg-[#0A0A0A]"
+            ? "border-neutral-200/80 bg-white/75 shadow-xs dark:border-white/[0.1] dark:bg-[#0A0A0A]/75"
+            : "border-neutral-200/60 bg-white/60 dark:border-white/[0.06] dark:bg-[#0A0A0A]/60"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">

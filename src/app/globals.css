@@ -400,3 +400,33 @@
 .dark .group:hover .tech-icon[data-tech="vercel"] {
   color: #ffffff;
 }
+
+@keyframes footer-snowfall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  85% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 14px), 160px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-snowfall {
+  animation: footer-snowfall var(--flake-duration, 8s) linear
+    var(--flake-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-snowfall {
+    animation: none;
+    opacity: 0;
+  }
+}
