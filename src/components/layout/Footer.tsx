@@ -95,10 +95,12 @@ export function Footer() {
         </>
       )}
 
-      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center justify-center gap-4 px-5 py-8 text-center sm:px-6">
-        <SocialLinks variant="footer" />
+      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center justify-center gap-4 px-5 py-8 text-center sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:text-left">
+        <div className="sm:order-2">
+          <SocialLinks variant="footer" />
+        </div>
 
-        <p className="text-xs text-neutral-600 dark:text-neutral-300">
+        <p className="text-xs text-neutral-600 dark:text-neutral-300 sm:order-1">
           Built by{" "}
           <span className="font-medium text-neutral-950 dark:text-neutral-100">
             Tejesh Naidu Kona
