@@ -78,14 +78,28 @@ export default async function ProjectCaseStudyPage({
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-12 pt-28 sm:px-6">
         <BlurFade delay={0.05}>
-          <Link
-            href="/projects"
-            scroll={true}
-            className="inline-flex items-center gap-1.5 text-xs text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden="true" />
-            <span>Projects</span>
-          </Link>
+          <div className="flex items-center justify-between gap-4">
+            <Link
+              href="/projects"
+              scroll={true}
+              className="inline-flex shrink-0 items-center gap-1.5 text-xs text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden="true" />
+              <span>Projects</span>
+            </Link>
+
+            <Link
+              href={`/projects/${nextProject.slug}`}
+              scroll={true}
+              className="group inline-flex min-w-0 items-center gap-1.5 text-[13.5px] font-medium text-neutral-950 transition-colors hover:text-neutral-600 dark:text-neutral-50 dark:hover:text-neutral-300 sm:text-[15px]"
+            >
+              <span className="truncate">Next &middot; {nextProject.title}</span>
+              <ArrowRight
+                className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
 
           <header className="mt-6">
             <p className="font-mono text-xs text-neutral-500 tabular-nums dark:text-neutral-400">
