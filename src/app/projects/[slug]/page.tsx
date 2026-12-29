@@ -72,9 +72,6 @@ export default async function ProjectCaseStudyPage({
 
   const project = PROJECTS[currentIndex];
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
-  const primaryUrl = project.liveUrl ?? project.githubUrl;
-  const primaryLabel = project.ctaLabel ?? `Open ${project.title}`;
-  const hasSecondaryGithub = Boolean(project.liveUrl && project.githubUrl);
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-neutral-900 dark:bg-[#0A0A0A] dark:text-neutral-100">
@@ -117,32 +114,6 @@ export default async function ProjectCaseStudyPage({
             <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-[17px]">
               {project.tagline}
             </p>
-
-            {primaryUrl && (
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href={primaryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-950 transition-colors hover:bg-neutral-200 dark:border-white/15 dark:bg-white/[0.06] dark:text-neutral-100 dark:hover:bg-white/[0.12]"
-                >
-                  <span>{primaryLabel}</span>
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </a>
-
-                {hasSecondaryGithub && project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 px-4 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/[0.06]"
-                  >
-                    <span>Source code</span>
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            )}
           </header>
         </BlurFade>
 
@@ -187,6 +158,38 @@ export default async function ProjectCaseStudyPage({
               </figcaption>
             )}
           </figure>
+
+          {(project.liveUrl || project.githubUrl) && (
+            <div className="mt-4 flex flex-wrap items-center justify-end gap-2.5">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-950 transition-colors hover:bg-neutral-200 dark:border-white/15 dark:bg-white/[0.06] dark:text-neutral-100 dark:hover:bg-white/[0.12]"
+                >
+                  <span>Live Demo</span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              )}
+
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={
+                    project.liveUrl
+                      ? "inline-flex items-center gap-1.5 rounded-md border border-neutral-200 px-4 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/[0.06]"
+                      : "inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-950 transition-colors hover:bg-neutral-200 dark:border-white/15 dark:bg-white/[0.06] dark:text-neutral-100 dark:hover:bg-white/[0.12]"
+                  }
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          )}
         </BlurFade>
 
         <div className="mt-14 space-y-14">

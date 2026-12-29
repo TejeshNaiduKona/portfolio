@@ -20,7 +20,6 @@ export interface Project {
   coverImage?: string;
   coverAlt: string;
   coverCaption?: string;
-  ctaLabel?: string;
   liveUrl?: string;
   githubUrl?: string;
   sections: readonly ProjectStorySection[];
@@ -40,7 +39,7 @@ export const PROJECTS: readonly Project[] = [
     stack: ["Python", "PyTorch", "OpenCV", "ONNX", "Gradio"],
     coverAlt:
       "Smilo real-time facial emotion detection interface and latency readout",
-    ctaLabel: "View on GitHub",
+    liveUrl: "https://huggingface.co/spaces/ktejeshnaidu/Smilo",
     githubUrl: "https://github.com/TejeshNaiduKona/Smilo",
     sections: [
       {
@@ -73,6 +72,8 @@ export const PROJECTS: readonly Project[] = [
     categoryLabel: "AI & Backend · 2025",
     stack: ["Python", "FastAPI", "LangChain", "ChromaDB", "Docker"],
     coverAlt: "DocuMind document ingestion and citation-backed QA interface",
+    liveUrl: "https://huggingface.co/spaces/ktejeshnaidu/DocuMind_hf",
+    githubUrl: "https://github.com/TejeshNaiduKona/DocuMind",
     sections: [
       {
         heading: "The Problem",
@@ -136,6 +137,7 @@ export const PROJECTS: readonly Project[] = [
     categoryLabel: "Full-Stack Web · 2025",
     stack: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
     coverAlt: "Digital Notice Board role-based management and feed view",
+    githubUrl: "https://github.com/TejeshNaiduKona/Digital-Notice-Board",
     sections: [
       {
         heading: "The Problem",
