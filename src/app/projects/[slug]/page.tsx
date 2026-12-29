@@ -7,6 +7,10 @@ import { PROJECTS, getProjectBySlug } from "@/data/projects";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BlurFade } from "@/components/motion/BlurFade";
+import {
+  TechIcon,
+  getProjectTechIconKey,
+} from "@/components/ui/TechIcon";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -233,12 +237,28 @@ export default async function ProjectCaseStudyPage({
         </div>
 
         <div className="mt-14 border-t border-dashed border-neutral-200 pt-6 dark:border-neutral-800">
-          <p className="text-xs text-neutral-500 dark:text-neutral-400">
-            <span className="font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
-              Stack
-            </span>{" "}
-            &mdash; {project.stack.join(" · ")}
+          <p className="font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+            Stack
           </p>
+          <div className="mt-3 flex flex-wrap gap-1.5 sm:gap-2">
+            {project.stack.map((tech) => {
+              const iconKey = getProjectTechIconKey(tech);
+              return (
+                <span
+                  key={tech}
+                  className="group inline-flex items-center gap-1.5 rounded-md border border-neutral-200/90 bg-neutral-100/60 px-2.5 py-1 text-[13px] font-medium text-neutral-700 transition-all duration-200 hover:-translate-y-[1px] hover:border-neutral-300 hover:bg-white hover:text-neutral-950 dark:border-neutral-800/90 dark:bg-neutral-900/60 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:bg-neutral-800/90 dark:hover:text-neutral-50 sm:gap-2 sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-[14px]"
+                >
+                  {iconKey && (
+                    <TechIcon
+                      iconKey={iconKey}
+                      className="text-neutral-500 dark:text-neutral-500"
+                    />
+                  )}
+                  <span>{tech}</span>
+                </span>
+              );
+            })}
+          </div>
         </div>
 
         <nav

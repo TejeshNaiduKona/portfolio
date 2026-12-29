@@ -372,6 +372,74 @@
   --brand-color: #ffffff;
 }
 
+.tech-icon[data-tech="gradio"] {
+  --brand-color: #f97316;
+}
+
+.tech-icon[data-tech="langchain"] {
+  --brand-color: #1c3c3c;
+}
+
+.dark .tech-icon[data-tech="langchain"] {
+  --brand-color: #2dd4bf;
+}
+
+.tech-icon[data-tech="chromadb"] {
+  --brand-color: #ea580c;
+}
+
+.dark .tech-icon[data-tech="chromadb"] {
+  --brand-color: #fb923c;
+}
+
+.tech-icon[data-tech="faiss"] {
+  --brand-color: #0284c7;
+}
+
+.dark .tech-icon[data-tech="faiss"] {
+  --brand-color: #38bdf8;
+}
+
+.tech-icon[data-tech="mobilenet"] {
+  --brand-color: #ea580c;
+}
+
+.dark .tech-icon[data-tech="mobilenet"] {
+  --brand-color: #fb923c;
+}
+
+.tech-icon[data-tech="lora"] {
+  --brand-color: #7c3aed;
+}
+
+.dark .tech-icon[data-tech="lora"] {
+  --brand-color: #a78bfa;
+}
+
+.tech-icon[data-tech="mongodb"] {
+  --brand-color: #47a248;
+}
+
+.dark .tech-icon[data-tech="mongodb"] {
+  --brand-color: #00ed64;
+}
+
+.tech-icon[data-tech="express"] {
+  --brand-color: #000000;
+}
+
+.dark .tech-icon[data-tech="express"] {
+  --brand-color: #ffffff;
+}
+
+.tech-icon[data-tech="jwt"] {
+  --brand-color: #d63aff;
+}
+
+.dark .tech-icon[data-tech="jwt"] {
+  --brand-color: #f0abfc;
+}
+
 .group:hover .tech-icon[data-tech] {
   color: var(--brand-color, currentColor);
 }

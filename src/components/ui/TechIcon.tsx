@@ -1,16 +1,75 @@
 import { useId } from "react";
-import { Database, Workflow } from "lucide-react";
+import {
+  Database,
+  KeyRound,
+  Scan,
+  Search,
+  SlidersHorizontal,
+  Workflow,
+} from "lucide-react";
 import type { TechIconKey } from "@/data/stack";
 
+export type ExtendedTechIconKey =
+  | TechIconKey
+  | "gradio"
+  | "langchain"
+  | "chromadb"
+  | "faiss"
+  | "mobilenet"
+  | "lora"
+  | "mongodb"
+  | "express"
+  | "jwt";
+
 interface TechIconProps {
-  iconKey: TechIconKey;
+  iconKey: ExtendedTechIconKey;
   className?: string;
 }
 
 type SingleColorBrandKey = Exclude<
-  TechIconKey,
-  "sql" | "agents" | "python" | "opencv" | "flutter" | "aws" | "gemma"
+  ExtendedTechIconKey,
+  | "sql"
+  | "agents"
+  | "chromadb"
+  | "faiss"
+  | "mobilenet"
+  | "lora"
+  | "jwt"
+  | "python"
+  | "opencv"
+  | "flutter"
+  | "aws"
+  | "gemma"
 >;
+
+const PROJECT_STACK_ICON_MAP: Record<string, ExtendedTechIconKey> = {
+  Python: "python",
+  PyTorch: "pytorch",
+  OpenCV: "opencv",
+  ONNX: "onnx",
+  Gradio: "gradio",
+  FastAPI: "fastapi",
+  LangChain: "langchain",
+  ChromaDB: "chromadb",
+  Docker: "docker",
+  FAISS: "faiss",
+  "MobileNet V2": "mobilenet",
+  "LoRA / PEFT": "lora",
+  MongoDB: "mongodb",
+  "Express.js": "express",
+  React: "react",
+  "Node.js": "nodejs",
+  JWT: "jwt",
+};
+
+/**
+ * Resolves a human-readable project stack label to a `TechIcon` key.
+ */
+export function getProjectTechIconKey(
+  label: string
+): ExtendedTechIconKey | undefined {
+  return PROJECT_STACK_ICON_MAP[label];
+}
 
 /**
  * Official 24x24 single-color Simple Icons SVG paths (`fill="currentColor"`).
@@ -44,6 +103,14 @@ const SINGLE_BRAND_SVG_PATHS: Record<SingleColorBrandKey, string> = {
     "M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z",
   git: "M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z",
   vercel: "m12 1.608 12 20.784H0Z",
+  gradio:
+    "M11.9996 3.27734C12.2223 3.27737 12.441 3.3359 12.6343 3.44659L21.3564 8.44598C21.5514 8.55768 21.7139 8.71859 21.8267 8.91305C21.9394 9.10756 21.9992 9.3286 21.9992 9.55343C21.9992 9.77829 21.9395 9.99929 21.8267 10.1938C21.7139 10.3883 21.5515 10.5492 21.3564 10.6609L19.0235 11.997L21.3572 13.3347C21.5523 13.4463 21.7146 13.6074 21.8275 13.8018C21.9404 13.9964 22 14.218 22 14.443C22 14.6679 21.9404 14.8888 21.8275 15.0834C21.7146 15.2779 21.5525 15.4396 21.3572 15.5512L12.6343 20.5506C12.2411 20.7753 11.758 20.7754 11.3649 20.5506L2.64283 15.5512C2.44776 15.4394 2.28525 15.2779 2.1725 15.0834C2.05979 14.8888 2.00085 14.6678 2.00081 14.443C2.00081 14.2181 2.05982 13.9971 2.1725 13.8026C2.28526 13.608 2.44771 13.4466 2.64283 13.3347L2.65422 13.3274L2.64608 13.3127L4.96513 11.9921L2.64201 10.6609C2.4471 10.5492 2.28521 10.3881 2.1725 10.1938C2.05973 9.99929 2 9.77829 2 9.55343C2.00001 9.3286 2.05974 9.10756 2.1725 8.91305C2.28522 8.71875 2.44711 8.55765 2.64201 8.44598L11.3649 3.44659C11.5581 3.33594 11.7769 3.27734 11.9996 3.27734Z",
+  langchain:
+    "M6.099 5.918C2.736 5.918 0 8.646 0 12s2.736 6.083 6.099 6.083H17.9c3.364 0 6.1-2.73 6.1-6.083s-2.736-6.082-6.099-6.082ZM5.977 7.85c.493.012 1.02.25 1.273.623c.368.459.478 1.067.895 1.493c.56.612 1.199 1.15 1.716 1.802c.49.595.839 1.294 1.144 1.998c.124.233.125.52.31.72c.09.12.534.448.438.564c.055.12.47.286.326.402c-.194.04-.413.048-.562-.107c-.054.126-.182.06-.281.043l-.025.074c-.33.022-.576-.313-.732-.565c-.311-.168-.665-.27-.982-.446c-.019.29.045.648-.231.835c-.014.557.843.066.922.48c-.061.007-.129-.009-.178.038c-.223.217-.48-.165-.738-.007c-.346.174-.38.316-.81.352c-.023-.036-.014-.06.006-.081c.12-.14.13-.305.336-.365c-.212-.033-.39.084-.569.176c-.232.095-.23-.214-.588.017c-.04-.033-.02-.062.002-.087c.091-.11.21-.127.345-.12c-.663-.37-.975.45-1.281.043c-.092.024-.127.106-.185.165c-.05-.055-.012-.121-.01-.186c-.06-.028-.135-.041-.117-.137c-.117-.04-.2.03-.286.096c-.08-.061.053-.15.077-.213c.07-.121.23-.025.311-.112c.23-.131.552.08.816.045c.203.026.454-.182.352-.39c-.217-.277-.179-.639-.183-.97c-.027-.192-.491-.438-.626-.646c-.166-.187-.295-.404-.424-.618c-.467-.9-.32-2.058-.908-2.895c-.266.147-.612.078-.841-.119c-.124.113-.13.26-.14.417c-.296-.297-.259-.856-.021-1.186c.096-.13.212-.237.342-.332c.029-.02.039-.041.038-.074c.117-.527.576-.74 1.07-.727m12.407.46c.557 0 1.08.216 1.473.608s.61.915.61 1.47a2.06 2.06 0 0 1-.61 1.47v.001l-.902.9a2.1 2.1 0 0 1-1.474.608h-2.946l2.946-2.947c.393-.392.916-.608 1.474-.608Z",
+  mongodb:
+    "M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115c-.28-.394-.53-.954-.735-1.44c-.036.495-.055.685-.523 1.184c-.723.566-4.438 3.682-4.74 10.02c-.282 5.912 4.27 9.435 4.888 9.884l.07.05A74 74 0 0 1 11.91 24h.481a29 29 0 0 1 .51-3.07c.417-.296.604-.463.85-.693a11.34 11.34 0 0 0 3.639-10.682z",
+  express:
+    "M24 18.588a1.529 1.529 0 01-1.895-.72l-3.45-4.771-.5-.667-4.003 5.444a1.466 1.466 0 01-1.802.708l5.158-6.92-4.798-6.251a1.595 1.595 0 011.9.666l3.576 4.83 3.596-4.81a1.435 1.435 0 011.788-.668L21.708 7.9l-2.522 3.283a.666.666 0 000 .994l4.804 6.412zM.002 11.576l.42-2.075c1.154-4.103 5.858-5.81 9.094-3.27 1.895 1.489 2.368 3.597 2.275 5.973H1.116C.943 16.447 4.005 19.009 7.92 17.7a4.078 4.078 0 002.582-2.876c.207-.666.548-.78 1.174-.588a5.417 5.417 0 01-2.589 3.957 6.272 6.272 0 01-7.306-.933 6.575 6.575 0 01-1.64-3.858c0-.235-.08-.455-.134-.666A88.33 88.33 0 010 11.577zm1.127-.286h9.654c-.06-3.076-2.001-5.258-4.59-5.278-2.882-.04-4.944 2.094-5.071 5.264z",
 };
 
 const GEMMA_PATH =
@@ -58,9 +125,9 @@ export function TechIcon({ iconKey, className = "" }: TechIconProps) {
   const shared =
     `tech-icon h-[13px] w-[13px] sm:h-[14px] sm:w-[14px] shrink-0 ${className}`.trim();
 
-  if (iconKey === "sql") {
+  if (iconKey === "sql" || iconKey === "chromadb") {
     return (
-      <Database data-tech="sql" className={shared} aria-hidden="true" />
+      <Database data-tech={iconKey} className={shared} aria-hidden="true" />
     );
   }
 
@@ -68,6 +135,30 @@ export function TechIcon({ iconKey, className = "" }: TechIconProps) {
     return (
       <Workflow data-tech="agents" className={shared} aria-hidden="true" />
     );
+  }
+
+  if (iconKey === "faiss") {
+    return <Search data-tech="faiss" className={shared} aria-hidden="true" />;
+  }
+
+  if (iconKey === "mobilenet") {
+    return (
+      <Scan data-tech="mobilenet" className={shared} aria-hidden="true" />
+    );
+  }
+
+  if (iconKey === "lora") {
+    return (
+      <SlidersHorizontal
+        data-tech="lora"
+        className={shared}
+        aria-hidden="true"
+      />
+    );
+  }
+
+  if (iconKey === "jwt") {
+    return <KeyRound data-tech="jwt" className={shared} aria-hidden="true" />;
   }
 
   if (iconKey === "python") {
